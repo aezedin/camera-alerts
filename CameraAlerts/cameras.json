@@ -1,0 +1,1053 @@
+[
+{
+"council": "Your tickets",
+"a": "Star Road",
+"b": "London Road",
+"type": "School street, no motor vehicles, Mon to Fri 8:15 to 9:15 and 2:45 to 3:45",
+"area": "London Borough of Hounslow",
+"place": "Isleworth",
+"lat": 51.47233,
+"lon": -0.34776,
+"exact": true
+},
+{
+"council": "Your tickets",
+"a": "St John's Avenue",
+"b": "Ashdon Road",
+"type": "School street, no entry at school times",
+"area": "London Borough of Brent"
+},
+{
+"council": "Your tickets",
+"a": "St John's Avenue",
+"b": "Park Parade",
+"type": "School street, no entry at school times",
+"area": "London Borough of Brent"
+},
+{
+"council": "Your tickets",
+"a": "Park Parade",
+"b": "Rucklidge Avenue",
+"type": "Camera, don't turn",
+"area": "London Borough of Brent"
+},
+{
+"council": "Your tickets",
+"a": "Ealing Town Hall",
+"b": "",
+"type": "Camera sign, watch turning right",
+"area": "London Borough of Ealing",
+"place": "Ealing"
+},
+{
+"council": "Your tickets",
+"a": "Maltings Place",
+"b": "",
+"type": "Camera street",
+"area": "London Borough of Hammersmith and Fulham",
+"place": "Fulham"
+},
+{
+"council": "Westminster",
+"a": "Amberley Road",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Baker Street",
+"b": "York Street",
+"type": "52 vehicle ban",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Bayswater Road",
+"b": "Brook Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Bickenhall Street",
+"b": "Baker Street",
+"type": "51 no entry",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Bishop's Bridge Road",
+"b": "Gloucester Terrace",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Bishop's Bridge Road",
+"b": "Westbourne Terrace",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Brook Street",
+"b": "South Molton Street",
+"type": "51 no entry",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Buckingham Palace Road",
+"b": "Elizabeth Street",
+"type": "50 banned turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Cambridge Square",
+"b": "Southwick Street",
+"type": "32 restricted turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Charing Cross Road",
+"b": "Cranbourn Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Chelsea Bridge Road",
+"b": "Ebury Bridge Road",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Chepstow Road",
+"b": "Chepstow Place",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Conduit Street",
+"b": "Savile Row",
+"type": "32 restricted turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Craven Terrace",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Dean Street",
+"b": "Carlisle Street",
+"type": "53 pedestrian zone",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Devonshire Place Mews",
+"b": "Marylebone High Street",
+"type": "50 banned turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Droop Street",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Eastbourne Terrace",
+"b": "Bishop's Bridge Road",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Enford Street",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Fermoy Road",
+"b": "",
+"type": "52 vehicle ban",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Fernhead Road",
+"b": "Saltram Crescent",
+"type": "51 no entry",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Glentworth Street",
+"b": "Siddons Lane",
+"type": "51 no entry",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "George Street",
+"b": "Gloucester Place",
+"type": "32 restricted turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Green Street",
+"b": "Park Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Harrow Road",
+"b": "Elgin Avenue",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Harrow Road",
+"b": "Sutherland Avenue",
+"type": "31 box / 52 vehicle ban",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Hyde Park Street",
+"b": "Bayswater Road",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "John Islip Street",
+"b": "Ponsonby Place",
+"type": "50 banned turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "John Islip Street",
+"b": "Ponsonby Terrace",
+"type": "50 banned turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Langham Place",
+"b": "Mortimer Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Lower Belgrave Street",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Marlborough Hill",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Marlborough Place",
+"b": "Loudoun Road",
+"type": "51 no entry",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Mill Street",
+"b": "Maddox Street",
+"type": "32 restricted turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Mortimer Street",
+"b": "Goodge Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Mortimer Street",
+"b": "Great Portland Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Motcomb Street",
+"b": "Kinnerton Street",
+"type": "53 pedestrian zone",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "New Cavendish Street",
+"b": "Portland Place",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Northumberland Avenue",
+"b": "Whitehall Place",
+"type": "51 no entry",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Park Street",
+"b": "North Row",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Piccadilly",
+"b": "Dover Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Piccadilly",
+"b": "Berkeley Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Piccadilly",
+"b": "Bolton Street",
+"type": "31 box / 51 no entry",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Piccadilly",
+"b": "Brick Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Piccadilly",
+"b": "Half Moon Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Porchester Road",
+"b": "Porchester Square",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Praed Street",
+"b": "Eastbourne Terrace",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Rampayne Street",
+"b": "Tachbrook Street",
+"type": "51 no entry",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Rochester Row",
+"b": "Vincent Square",
+"type": "52 vehicle ban",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Shaftesbury Avenue",
+"b": "Coventry Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Shaftesbury Avenue",
+"b": "Denman Street",
+"type": "32 restricted turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Shaftesbury Avenue",
+"b": "Gerrard Place",
+"type": "50 banned turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Shaftesbury Avenue",
+"b": "Great Windmill Street",
+"type": "32 restricted turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Shaftesbury Avenue",
+"b": "Greek Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Shirland Road",
+"b": "Ashmore Road",
+"type": "51 no entry",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Shrewsbury Road",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Siddons Lane",
+"b": "Glentworth Street",
+"type": "51 no entry",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "St Martin's Lane",
+"b": "St Martin's Place",
+"type": "50 banned turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Strutton Ground",
+"b": "Victoria Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Strand",
+"b": "Villiers Street",
+"type": "31 box junction (Charing Cross station)",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Tachbrook Street",
+"b": "Churton Street",
+"type": "53 pedestrian zone",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Upper Montagu Street",
+"b": "Marylebone Road",
+"type": "52 vehicle ban",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Victoria Square",
+"b": "Beeston Place",
+"type": "51 no entry",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Victoria Street",
+"b": "Palace Street",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Westbourne Street",
+"b": "Bayswater Road",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Westbourne Terrace",
+"b": "Chilworth Street",
+"type": "50 banned turn",
+"area": "City of Westminster"
+},
+{
+"council": "Westminster",
+"a": "Westbourne Terrace",
+"b": "Craven Road",
+"type": "31 box junction",
+"area": "City of Westminster"
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Settrington Road",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham"
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Sandilands Road",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham"
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Studdridge Street",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham"
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Beltran Road",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham"
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Ashcombe Street",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham"
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Clancarty Road",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham"
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Harwood Terrace",
+"b": "",
+"type": "Low traffic camera",
+"area": "London Borough of Hammersmith and Fulham"
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Rivercourt Road",
+"b": "",
+"type": "Camera trial",
+"area": "London Borough of Hammersmith and Fulham"
+},
+{
+"council": "Kensington & Chelsea",
+"a": "Hans Road",
+"b": "",
+"type": "Moving traffic camera",
+"area": "Royal Borough of Kensington and Chelsea"
+},
+{
+"council": "Brent",
+"a": "Harrow Road",
+"b": "Jesmond Avenue",
+"type": "Bus lane camera",
+"area": "London Borough of Brent"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Avenue Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Belvue Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Bideford Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Perivale"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Bilton Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Perivale"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Boston Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Hanwell"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Broadway",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "West Ealing"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Cambridge Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Cherington Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Hanwell"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Church Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Church Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Clifton Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Coronation Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Park Royal"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Currey Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Dabbs Hill Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Eastcote Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "First Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Greenford Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Gunnersbury Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Haven Green",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Hawtrey Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Herbert Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "High Street",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "High Street",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Horn Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Lady Margaret Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Lancaster Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Leaver Gardens",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Longfield Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Mandeville Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Mattock Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Oldfield Lane North",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Olive Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Oswald Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Otter Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Petts Hill",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Punjab Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Ruislip Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "South Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "St George's Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "St Joseph's Drive",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Pierrepoint Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Pitshanger Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Regina Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Steyne Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Tentelow Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Broadway",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Broadway",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Crescent",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Green",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Mall",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Vale",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Victoria Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Wadsworth Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Perivale"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Walmgate Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Perivale"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "West End Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Western Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Park Royal"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Wharncliffe Drive",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Yeading Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt"
+}
+]

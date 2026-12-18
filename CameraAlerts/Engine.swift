@@ -1,0 +1,235 @@
+import Foundation
+import CoreLocation
+import AVFoundation
+import UserNotifications
+
+struct Camera: Codable, Identifiable, Hashable {
+    var council: String
+    var a: String
+    var b: String
+    var type: String
+    var area: String?
+    var place: String?
+    var lat: Double?
+    var lon: Double?
+    var exact: Bool?
+    var pinned: Bool?
+    var id: String { "\(council)|\(a)|\(b)|\(lat ?? 0)" }
+    var name: String { b.isEmpty ? a : "\(a) / \(b)" }
+    var spokenType: String { type.replacingOccurrences(of: #"^[\d /]+"#, with: "", options: .regularExpression) }
+    var location: CLLocation? { lat.flatMap { la in lon.map { CLLocation(latitude: la, longitude: $0) } } }
+}
+
+@MainActor
+final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
+    @Published var cameras: [Camera] = []
+    @Published var pins: [Camera] = []
+    @Published var running = false
+    @Published var nearest: [(Camera, Double)] = []
+    @Published var progress = ""
+    @Published var alertText = ""
+    @Published var alertMetres: Double? = nil
+    @Published var offCouncils: Set<String> = []
+    @Published var warnDistance: Double = 250
+
+    private let lm = CLLocationManager()
+    private let voice = AVSpeechSynthesizer()
+    private var lastSaid: [String: Date] = [:]
+    private var here: CLLocation?
+
+    private var docs: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
+
+    override init() {
+        super.init()
+        lm.delegate = self
+        lm.desiredAccuracy = kCLLocationAccuracyBestForNavigation
+        lm.activityType = .automotiveNavigation
+        lm.distanceFilter = 15
+        lm.pausesLocationUpdatesAutomatically = false
+        cameras = load("cameras-placed.json") ?? Bundle.main.url(forResource: "cameras", withExtension: "json").flatMap { try? JSONDecoder().decode([Camera].self, from: Data(contentsOf: $0)) } ?? []
+        pins = load("pins.json") ?? []
+        if let off: [String] = load("off.json") { offCouncils = Set(off) }
+        if let d: Double = load("dist.json") { warnDistance = d }
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+        Task { await placeCameras() }
+    }
+
+    func load<T: Decodable>(_ f: String) -> T? { try? JSONDecoder().decode(T.self, from: Data(contentsOf: docs.appendingPathComponent(f))) }
+    func save<T: Encodable>(_ v: T, _ f: String) { try? JSONEncoder().encode(v).write(to: docs.appendingPathComponent(f)) }
+    func saveSettings() { save(Array(offCouncils), "off.json"); save(warnDistance, "dist.json") }
+
+    // Barnet publishes its camera list as a spreadsheet; download it and add any new rows
+    func loadBarnet() async {
+        guard let url = URL(string: "https://open.barnet.gov.uk/download/2g112/wwt/MTC%20locations%20for%20website%20v12.06.csv"),
+              let (d, _) = try? await URLSession.shared.data(from: url),
+              let text = String(data: d, encoding: .utf8) ?? String(data: d, encoding: .isoLatin1) else { return }
+        var known = Set(cameras.map(\.id))
+        for row in Engine.csvRows(text).dropFirst() where row.count >= 6 {
+            let desc = row[1].trimmingCharacters(in: .whitespaces)
+            if desc.isEmpty { continue }
+            let clean = desc.replacingOccurrences(of: #"\s*\([^)]*\)"#, with: "", options: .regularExpression)
+            let parts = clean.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces).capitalized }
+            let cam = Camera(council: "Barnet", a: parts.first ?? clean, b: parts.count > 1 ? parts[1] : "",
+                             type: "\(row[3].trimmingCharacters(in: .whitespaces)), \(row[5].trimmingCharacters(in: .whitespaces))",
+                             area: "London Borough of Barnet", place: parts.count > 1 ? parts[1] : nil)
+            if known.insert(cam.id).inserted { cameras.append(cam) }
+        }
+        save(cameras, "cameras-placed.json")
+    }
+
+    static func csvRows(_ s: String) -> [[String]] {
+        var rows: [[String]] = [], row: [String] = [], field = "", quoted = false
+        var it = Array(s.replacingOccurrences(of: "\r\n", with: "\n")).makeIterator()
+        var pending: Character? = nil
+        while let ch = pending ?? it.next() {
+            pending = nil
+            if quoted {
+                if ch == "\"" { if let n = it.next() { if n == "\"" { field.append("\"") } else { quoted = false; pending = n } } else { quoted = false } }
+                else { field.append(ch) }
+            } else if ch == "\"" { quoted = true }
+            else if ch == "," { row.append(field); field = "" }
+            else if ch == "\n" { row.append(field); rows.append(row); row = []; field = "" }
+            else { field.append(ch) }
+        }
+        if !field.isEmpty || !row.isEmpty { row.append(field); rows.append(row) }
+        return rows
+    }
+
+    // Find each camera's position once, from OpenStreetMap, then keep it on the phone
+    func placeCameras(force: Bool = false) async {
+        if !cameras.contains(where: { $0.council == "Barnet" }) { await loadBarnet() }
+        if force { for i in cameras.indices { cameras[i].lat = nil; cameras[i].exact = nil } }
+        let todo = cameras.indices.filter { cameras[$0].lat == nil && cameras[$0].exact == nil }
+        var n = 0
+        for i in todo {
+            n += 1
+            progress = "Finding camera positions: \(n) of \(todo.count)"
+            let c = cameras[i]
+            var hit: (Double, Double, Bool)? = nil
+            if !c.b.isEmpty, let area = c.area { hit = await junction(c.a, c.b, area) }
+            if hit == nil { hit = await road(c) }
+            if let h = hit { cameras[i].lat = h.0; cameras[i].lon = h.1; cameras[i].exact = h.2 } else { cameras[i].exact = false }
+            save(cameras, "cameras-placed.json")
+            try? await Task.sleep(nanoseconds: 1_100_000_000)
+        }
+        let placed = cameras.filter { $0.lat != nil }.count
+        progress = "\(placed) cameras ready, plus \(pins.count) of your pins"
+    }
+
+    private func junction(_ a: String, _ b: String, _ area: String) async -> (Double, Double, Bool)? {
+        let q = "[out:json][timeout:20];area[\"name\"=\"\(area)\"]->.a;way(area.a)[\"name\"=\"\(a)\"]->.w1;way(area.a)[\"name\"=\"\(b)\"]->.w2;node(w.w1)(w.w2);out 1;"
+        var r = URLRequest(url: URL(string: "https://overpass-api.de/api/interpreter")!)
+        r.httpMethod = "POST"
+        r.httpBody = ("data=" + (q.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")).data(using: .utf8)
+        r.setValue("CameraAlerts/1.0 (personal use)", forHTTPHeaderField: "User-Agent")
+        guard let (d, _) = try? await URLSession.shared.data(for: r),
+              let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+              let e = (j["elements"] as? [[String: Any]])?.first,
+              let la = e["lat"] as? Double, let lo = e["lon"] as? Double else { return nil }
+        return (la, lo, true)
+    }
+
+    private func road(_ c: Camera) async -> (Double, Double, Bool)? {
+        let borough = c.council.hasPrefix("Ealing") ? "Ealing" : c.council.replacingOccurrences(of: "&", with: "and")
+        let q = [c.a, c.place ?? "", borough, "London"].filter { !$0.isEmpty }.joined(separator: ", ")
+        var comps = URLComponents(string: "https://nominatim.openstreetmap.org/search")!
+        comps.queryItems = [.init(name: "format", value: "json"), .init(name: "limit", value: "1"), .init(name: "countrycodes", value: "gb"), .init(name: "q", value: q)]
+        var r = URLRequest(url: comps.url!)
+        r.setValue("CameraAlerts/1.0 (personal use)", forHTTPHeaderField: "User-Agent")
+        guard let (d, _) = try? await URLSession.shared.data(for: r),
+              let arr = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]], let f = arr.first,
+              let la = Double(f["lat"] as? String ?? ""), let lo = Double(f["lon"] as? String ?? "") else { return nil }
+        return (la, lo, false)
+    }
+
+    // Driving
+    func toggle() {
+        if running {
+            lm.stopUpdatingLocation(); running = false; alertMetres = nil; alertText = ""
+            return
+        }
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .voicePrompt, options: [.duckOthers, .interruptSpokenAudioAndMixWithOthers])
+        lm.requestAlwaysAuthorization()
+        lm.allowsBackgroundLocationUpdates = true
+        lm.showsBackgroundLocationIndicator = true
+        lm.startUpdatingLocation()
+        running = true
+        speak("Camera alerts on.")
+    }
+
+    func pinHere() {
+        guard let h = here ?? lm.location else { speak("No GPS yet."); return }
+        pins.append(Camera(council: "Your pin", a: "Pinned camera \(pins.count + 1)", b: "", type: "Pinned by you", lat: h.coordinate.latitude, lon: h.coordinate.longitude, exact: true, pinned: true))
+        save(pins, "pins.json")
+        speak("Camera pinned.")
+    }
+
+    func removePin(_ c: Camera) { pins.removeAll { $0.id == c.id }; save(pins, "pins.json") }
+
+    // Put a camera exactly where it really is: from the map, or from where you're standing
+    func move(_ c: Camera, lat: Double, lon: Double) {
+        if c.pinned == true, let i = pins.firstIndex(where: { $0.id == c.id }) {
+            pins[i].lat = lat; pins[i].lon = lon; save(pins, "pins.json")
+        } else if let i = cameras.firstIndex(where: { $0.id == c.id }) {
+            cameras[i].lat = lat; cameras[i].lon = lon; cameras[i].exact = true; save(cameras, "cameras-placed.json")
+        }
+        lastSaid[c.id] = nil
+    }
+
+    func moveHere(_ c: Camera) {
+        guard let h = here ?? lm.location else { speak("No GPS yet."); return }
+        move(c, lat: h.coordinate.latitude, lon: h.coordinate.longitude)
+        speak("Camera moved to here.")
+    }
+
+    var allCameras: [Camera] { pins + cameras }
+
+    nonisolated func locationManager(_ m: CLLocationManager, didUpdateLocations locs: [CLLocation]) {
+        guard let l = locs.last, l.horizontalAccuracy < 80 else { return }
+        Task { @MainActor in self.check(l) }
+    }
+
+    private let finder = RulesFinder()
+    @Published var ruleText = ""
+
+    // Warn when you're about to enter a road with a live restriction (100 m)
+    private func checkRules(_ l: CLLocation) {
+        Task { await finder.refreshIfNeeded(l) }
+        let near = finder.rules.map { ($0, $0.distance(from: l)) }.filter { $0.1 < 100 }.sorted { $0.1 < $1.1 }
+        guard let (r, m) = near.first else { ruleText = ""; return }
+        let on = r.activeNow()
+        if on == false { ruleText = "\(r.name): \(r.what), not active now"; return }
+        ruleText = "\(r.name): \(r.what)\(r.hours.map { " (\($0))" } ?? "")"
+        let key = "rule\(r.id)"
+        if let t = lastSaid[key], Date().timeIntervalSince(t) < 600 { return }
+        lastSaid[key] = Date()
+        speak("Restricted road ahead. \(r.name). \(r.what). Don't turn in.")
+        let n = UNMutableNotificationContent()
+        n.title = "Restricted road ahead"; n.body = "\(r.name), \(Int(m)) m. \(r.what)"; n.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: key, content: n, trigger: nil))
+    }
+
+    private func check(_ l: CLLocation) {
+        here = l
+        checkRules(l)
+        let live = (cameras.filter { $0.lat != nil && !offCouncils.contains($0.council) } + pins)
+        let sorted = live.compactMap { c in c.location.map { (c, $0.distance(from: l)) } }.sorted { $0.1 < $1.1 }
+        nearest = Array(sorted.prefix(6))
+        guard let (c, m) = sorted.first, m < warnDistance else { alertMetres = nil; alertText = ""; return }
+        alertMetres = m
+        alertText = "\(c.name): \(c.spokenType)"
+        if let t = lastSaid[c.id], Date().timeIntervalSince(t) < 600 { return }
+        lastSaid[c.id] = Date()
+        speak("Camera ahead. \(c.name). \(c.spokenType).")
+        let n = UNMutableNotificationContent()
+        n.title = "Camera ahead"; n.body = "\(c.name), \(Int(m)) m. \(c.spokenType)"; n.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: c.id, content: n, trigger: nil))
+    }
+
+    func speak(_ s: String) {
+        try? AVAudioSession.sharedInstance().setActive(true)
+        let u = AVSpeechUtterance(string: s)
+        u.voice = AVSpeechSynthesisVoice(language: "en-GB")
+        voice.speak(u)
+    }
+}
