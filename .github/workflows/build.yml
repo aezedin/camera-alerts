@@ -19,6 +19,15 @@ jobs:
           xcodebuild -project CameraAlerts.xcodeproj -scheme CameraAlerts \
             -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Placeholder signature (AltServer on Windows needs an entitlements blob to read)
+        run: |
+          cat > ent.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>get-task-allow</key><true/></dict></plist>
+          EOF
+          codesign --force --sign - --entitlements ent.plist build/Build/Products/Release-iphoneos/CameraAlerts.app
+          codesign -d --entitlements :- build/Build/Products/Release-iphoneos/CameraAlerts.app
       - name: Package .ipa
         run: |
           mkdir -p Payload
