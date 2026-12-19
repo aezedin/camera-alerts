@@ -723,8 +723,10 @@
 "council": "Westminster",
 "a": "Tachbrook Street",
 "b": "Churton Street",
-"type": "53 pedestrian zone",
+"type": "53 pedestrian zone, loading only outside 10am to 4pm",
 "area": "City of Westminster",
+"banned": "Mo-Sa 10:00-16:00",
+"loading": "Mo-Sa 00:00-10:00,16:00-24:00; Su 00:00-24:00",
 "lat": 51.49195,
 "lon": -0.13841,
 "exact": true,
@@ -1591,7 +1593,8 @@
 "place": "Northolt",
 "lat": 51.5352229,
 "lon": -0.3939187,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1602,7 +1605,8 @@
 "place": null,
 "lat": 51.6140172,
 "lon": -0.2554604,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1613,7 +1617,8 @@
 "place": "Edgware",
 "lat": 51.6470305,
 "lon": -0.1854103,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1624,7 +1629,8 @@
 "place": null,
 "lat": 51.6437879,
 "lon": -0.1814256,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1635,7 +1641,8 @@
 "place": null,
 "lat": 51.5990536,
 "lon": -0.2416943,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1646,7 +1653,8 @@
 "place": "Station Road",
 "lat": 51.57786,
 "lon": -0.23993,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1657,7 +1665,8 @@
 "place": "Cool Oak Lane",
 "lat": 51.5772279,
 "lon": -0.2392725,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1668,7 +1677,8 @@
 "place": "Kara Way",
 "lat": 51.55877,
 "lon": -0.21784,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1679,7 +1689,8 @@
 "place": "Superstore Access Road",
 "lat": 51.5568736,
 "lon": -0.215134,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1722,7 +1733,8 @@
 "place": null,
 "lat": 51.571974,
 "lon": -0.2083216,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1733,7 +1745,8 @@
 "place": null,
 "lat": 51.5881284,
 "lon": -0.1839879,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1752,7 +1765,8 @@
 "place": null,
 "lat": 51.5799313,
 "lon": -0.2362931,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1771,7 +1785,8 @@
 "place": null,
 "lat": 51.5857489,
 "lon": -0.22781,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1782,7 +1797,8 @@
 "place": null,
 "lat": 51.5883112,
 "lon": -0.2309072,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1793,7 +1809,8 @@
 "place": null,
 "lat": 51.5912156,
 "lon": -0.1751611,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1804,7 +1821,8 @@
 "place": "Nether St And Chaville Way",
 "lat": 51.6143498,
 "lon": -0.1767735,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1823,7 +1841,8 @@
 "place": null,
 "lat": 51.6025167,
 "lon": -0.1743766,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1834,7 +1853,8 @@
 "place": null,
 "lat": 51.5988974,
 "lon": -0.1794944,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1845,7 +1865,8 @@
 "place": null,
 "lat": 51.6553623,
 "lon": -0.2084424,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1856,7 +1877,8 @@
 "place": null,
 "lat": 51.617075,
 "lon": -0.150669,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1867,7 +1889,8 @@
 "place": null,
 "lat": 51.5868863,
 "lon": -0.2443714,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1878,7 +1901,8 @@
 "place": null,
 "lat": 51.6037526,
 "lon": -0.1780957,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1889,7 +1913,8 @@
 "place": null,
 "lat": 51.618894,
 "lon": -0.1908271,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1916,7 +1941,8 @@
 "place": null,
 "lat": 51.6268314,
 "lon": -0.1731329,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1943,7 +1969,8 @@
 "place": null,
 "lat": 51.6323506,
 "lon": -0.1360233,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1954,7 +1981,8 @@
 "place": null,
 "lat": 51.6442534,
 "lon": -0.1550317,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1965,7 +1993,8 @@
 "place": null,
 "lat": 51.6496016,
 "lon": -0.1673325,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1976,7 +2005,8 @@
 "place": null,
 "lat": 51.6488502,
 "lon": -0.1943982,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1987,7 +2017,8 @@
 "place": null,
 "lat": 51.645769,
 "lon": -0.1808421,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -1998,7 +2029,8 @@
 "place": null,
 "lat": 51.6457678,
 "lon": -0.2172816,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2009,7 +2041,8 @@
 "place": "Depot Approach",
 "lat": 51.5578,
 "lon": -0.21666,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2020,7 +2053,8 @@
 "place": "Broadwalk Approach Road",
 "lat": 51.6470305,
 "lon": -0.1854103,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2031,7 +2065,8 @@
 "place": "Temple Fortune Lane",
 "lat": 51.58191,
 "lon": -0.19905,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2042,7 +2077,8 @@
 "place": "Bridge Lane",
 "lat": 51.58221,
 "lon": -0.1992,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2061,7 +2097,8 @@
 "place": "Golders Green Road",
 "lat": 51.57164,
 "lon": -0.19547,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2072,7 +2109,8 @@
 "place": null,
 "lat": 51.5859292,
 "lon": -0.1976273,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2083,7 +2121,8 @@
 "place": "Kingsbury Rd  & Rookery Way",
 "lat": 51.5840727,
 "lon": -0.2419456,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2094,7 +2133,8 @@
 "place": "St Georges Road",
 "lat": 51.5806293,
 "lon": -0.2007416,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2113,7 +2153,8 @@
 "place": "Between Tube Station And East End Road",
 "lat": 51.6319782,
 "lon": -0.1754502,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2124,7 +2165,8 @@
 "place": null,
 "lat": 51.6404699,
 "lon": -0.1707959,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2135,7 +2177,8 @@
 "place": "St Albans Road",
 "lat": 51.6562,
 "lon": -0.20186,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2146,7 +2189,8 @@
 "place": null,
 "lat": 51.6171437,
 "lon": -0.1680151,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2157,7 +2201,8 @@
 "place": "Ravensdale Avenue",
 "lat": 51.61831,
 "lon": -0.17673,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2168,7 +2213,8 @@
 "place": null,
 "lat": 51.6231094,
 "lon": -0.1490518,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2179,7 +2225,8 @@
 "place": null,
 "lat": 51.6226227,
 "lon": -0.1484951,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2198,7 +2245,8 @@
 "place": "Purbeck Drive",
 "lat": 51.56753,
 "lon": -0.21368,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2217,7 +2265,8 @@
 "place": "Barnfield Rd",
 "lat": 51.6011782,
 "lon": -0.261323,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2228,7 +2277,8 @@
 "place": "Market Lane",
 "lat": 51.60166,
 "lon": -0.26475,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2263,7 +2313,8 @@
 "place": "Junction Tillingbourne Gdns",
 "lat": 51.6016552,
 "lon": -0.1932257,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2274,7 +2325,8 @@
 "place": "Ambulance Station Entrance",
 "lat": 51.6061243,
 "lon": -0.150596,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2293,7 +2345,8 @@
 "place": "Eastbound",
 "lat": 51.6253305,
 "lon": -0.2578446,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2304,7 +2357,8 @@
 "place": "From Ellesmere Avenue",
 "lat": 51.6437879,
 "lon": -0.1814256,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2315,7 +2369,8 @@
 "place": "Wood Street",
 "lat": 51.65319,
 "lon": -0.20041,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2326,7 +2381,8 @@
 "place": "West Hendon Broadway",
 "lat": 51.58029,
 "lon": -0.24281,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2337,7 +2393,8 @@
 "place": "Cricklewood Broadway",
 "lat": 51.56139,
 "lon": -0.22048,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2356,7 +2413,8 @@
 "place": "20M North Of",
 "lat": 51.5840727,
 "lon": -0.2419456,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2367,7 +2425,8 @@
 "place": "S",
 "lat": 51.607461,
 "lon": -0.2754135,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2378,7 +2437,8 @@
 "place": "Rushgrove Avenue",
 "lat": 51.5840727,
 "lon": -0.2419456,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2389,7 +2449,8 @@
 "place": "Junc",
 "lat": 51.5606112,
 "lon": -0.219717,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2408,7 +2469,8 @@
 "place": "Cricklewood Lane",
 "lat": 51.55682,
 "lon": -0.21536,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2419,7 +2481,8 @@
 "place": "Btw Garratt Road",
 "lat": 51.607461,
 "lon": -0.2754135,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2534,7 +2597,8 @@
 "place": "Between Watling Av &  Burnt Oak Broadway",
 "lat": 51.6016106,
 "lon": -0.264663,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2577,7 +2641,8 @@
 "place": "Eastbound",
 "lat": 51.6012717,
 "lon": -0.2425429,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2596,7 +2661,8 @@
 "place": "North Of The Crescent",
 "lat": 51.6477885,
 "lon": -0.1639231,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2607,7 +2673,8 @@
 "place": "South Of The Ridgeway",
 "lat": 51.6187231,
 "lon": -0.1542553,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2626,7 +2693,8 @@
 "place": "North Of Holly Park Road",
 "lat": 51.617075,
 "lon": -0.150669,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2661,7 +2729,8 @@
 "place": "South Of Somerton Road",
 "lat": 51.5620203,
 "lon": -0.2070901,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2672,7 +2741,8 @@
 "place": "North Of Wentworth Avenue",
 "lat": 51.6085443,
 "lon": -0.1859034,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2699,7 +2769,8 @@
 "place": "West Of Thyra Grove",
 "lat": 51.6107837,
 "lon": -0.1849411,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2710,7 +2781,8 @@
 "place": "Southeast Bound",
 "lat": 51.6544713,
 "lon": -0.2016101,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2721,7 +2793,8 @@
 "place": "Northwest Bound",
 "lat": 51.6544713,
 "lon": -0.2016101,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2732,7 +2805,8 @@
 "place": "Northeast Bound",
 "lat": 51.6124696,
 "lon": -0.1777588,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2743,7 +2817,8 @@
 "place": "Southwest Bound",
 "lat": 51.6124696,
 "lon": -0.1777588,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2770,7 +2845,8 @@
 "place": "Herbert Road",
 "lat": 51.57872,
 "lon": -0.24087,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2781,7 +2857,8 @@
 "place": "Ravenstone Road",
 "lat": 51.57907,
 "lon": -0.24129,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2792,7 +2869,8 @@
 "place": "Garrick Road",
 "lat": 51.58029,
 "lon": -0.24281,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2803,7 +2881,8 @@
 "place": "South Of",
 "lat": 51.5772279,
 "lon": -0.2392725,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2814,7 +2893,8 @@
 "place": "Opposite Loring Road",
 "lat": 51.6267181,
 "lon": -0.1681455,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2825,7 +2905,8 @@
 "place": "Opposite Pollard Road",
 "lat": 51.6267181,
 "lon": -0.1681455,
-"exact": false
+"exact": false,
+"tried": false
 },
 {
 "council": "Barnet",
@@ -2836,6 +2917,7 @@
 "place": "East Of Lovegrove Way",
 "lat": 51.6268314,
 "lon": -0.1731329,
-"exact": false
+"exact": false,
+"tried": false
 }
 ]
