@@ -22,9 +22,11 @@ jobs:
           python-version: "3.12"
       - name: Work out positions and road rules
         run: python scripts/build_data.py
+        timeout-minutes: 45
       - name: Save results to the repo
+        if: always()
         run: |
           git config user.name "camera-alerts-bot"
           git config user.email "camera-alerts-bot@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || (git commit -m "Update camera and road-rule data" && git push)
+          git diff --cached --quiet || (git commit -m "Update camera and road-rule data" && git pull --rebase && git push)

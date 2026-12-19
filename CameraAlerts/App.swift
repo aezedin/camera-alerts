@@ -57,7 +57,8 @@ struct ContentView: View {
                         HStack {
                             VStack(alignment: .leading) {
                                 Text(c.name)
-                                Text("\(c.council) · \(c.type)\(c.exact == true ? "" : " · rough position")").font(.caption).foregroundStyle(.secondary)
+                                KindBadge(kind: Kind.of(c))
+                                Text("\(c.council)\(c.exact == true ? "" : " · rough position")").font(.caption).foregroundStyle(.secondary)
                             }
                             Spacer()
                             Text(fmt(m)).bold()

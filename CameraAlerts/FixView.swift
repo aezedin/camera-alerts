@@ -16,6 +16,7 @@ struct FixListView: View {
             NavigationLink { FixMapView(camera: c) } label: {
                 VStack(alignment: .leading) {
                     Text(c.name)
+                    KindBadge(kind: Kind.of(c))
                     Text("\(c.council) · \(c.lat == nil ? "not placed" : c.exact == true ? "exact" : "rough, needs fixing")")
                         .font(.caption).foregroundStyle(c.exact == true ? Color.secondary : Color.orange)
                 }

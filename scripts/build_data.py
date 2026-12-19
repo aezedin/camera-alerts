@@ -15,9 +15,9 @@ def get(url, data=None, timeout=120):
         return r.read()
 
 
-def overpass(q, timeout=180):
+def overpass(q, timeout=90):
     for s in OVERPASS:
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 body = urllib.parse.urlencode({"data": q}).encode()
                 return json.loads(get(s, body, timeout))["elements"]
@@ -46,7 +46,7 @@ def name_re(s):
 
 
 def junction(a, b, area):
-    q = f'[out:json][timeout:120];area["name"="{area}"]->.x;way(area.x)["name"~"^{name_re(a)}$",i]->.w1;' \
+    q = f'[out:json][timeout:60];area["name"="{area}"]->.x;way(area.x)["name"~"^{name_re(a)}$",i]->.w1;' \
         f'way(area.x)["name"~"^{name_re(b)}$",i]->.w2;node(w.w1)(w.w2);out 1;'
     els = overpass(q)
     time.sleep(2)
@@ -109,9 +109,23 @@ def cameras():
 
 
 def rules():
-    s, w, n, e = BBOX
-    bb = f"({s},{w},{n},{e})"
-    q = f"""[out:json][timeout:600];
+    S, W, N, E = BBOX
+    out, seen = [], set()
+    steps = 4
+    for i in range(steps):
+        for j in range(steps):
+            s = S + (N - S) * i / steps; n = S + (N - S) * (i + 1) / steps
+            w = W + (E - W) * j / steps; e = W + (E - W) * (j + 1) / steps
+            for r in rules_tile(f"({s:.4f},{w:.4f},{n:.4f},{e:.4f})"):
+                if r["id"] not in seen:
+                    seen.add(r["id"]); out.append(r)
+            print("rules tile", i, j, "total", len(out), flush=True)
+            time.sleep(3)
+    return out
+
+
+def rules_tile(bb):
+    q = f"""[out:json][timeout:80];
 (
   way{bb}["highway"]["motor_vehicle"~"^(no|destination)$"];
   way{bb}["highway"]["motorcar"="no"];
@@ -123,7 +137,7 @@ def rules():
   way{bb}["highway"]["access"="no"]["psv"~"^(yes|designated)$"];
 );
 out tags geom;"""
-    els = overpass(q, timeout=700) or []
+    els = overpass(q, timeout=90) or []
     out = []
     skip = {"footway", "cycleway", "path", "pedestrian", "steps", "bridleway", "service", "track"}
     for el in els:
@@ -152,11 +166,11 @@ out tags geom;"""
 
 
 if __name__ == "__main__":
-    r = rules()
-    print("rules:", len(r))
-    if r:
-        json.dump(r, open("data/rules.json", "w"), separators=(",", ":"))
     c = cameras()
     print("cameras:", len(c), "placed:", sum(1 for x in c if x.get("lat") is not None),
-          "exact:", sum(1 for x in c if x.get("exact")))
+          "exact:", sum(1 for x in c if x.get("exact")), flush=True)
     json.dump(c, open("data/cameras.json", "w"), indent=0)
+    r = rules()
+    print("rules:", len(r), flush=True)
+    if r:
+        json.dump(r, open("data/rules.json", "w"), separators=(",", ":"))

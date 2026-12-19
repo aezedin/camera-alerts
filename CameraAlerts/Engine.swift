@@ -15,6 +15,7 @@ struct Camera: Codable, Identifiable, Hashable {
     var lon: Double?
     var exact: Bool?
     var pinned: Bool?
+    var handFixed: Bool?
     var id: String { "\(council)|\(a)|\(b)|\(lat ?? 0)" }
     var name: String { b.isEmpty ? a : "\(a) / \(b)" }
     var spokenType: String { type.replacingOccurrences(of: #"^[\d /]+"#, with: "", options: .regularExpression) }
@@ -106,17 +107,43 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         return rows
     }
 
+    static let dataURL = "https://raw.githubusercontent.com/aezedin/camera-alerts/main/data/"
+    static func key(_ c: Camera) -> String { "\(c.council)|\(c.a)|\(c.b)".lowercased() }
+
+    // Exact positions worked out each week on GitHub: download and merge, keeping hand-fixed spots
+    func syncFromGitHub() async {
+        guard let url = URL(string: Engine.dataURL + "cameras.json"),
+              let (d, resp) = try? await URLSession.shared.data(from: url),
+              (resp as? HTTPURLResponse)?.statusCode == 200,
+              let remote = try? JSONDecoder().decode([Camera].self, from: d), !remote.isEmpty else { return }
+        var byKey = Dictionary(cameras.map { (Engine.key($0), $0) }, uniquingKeysWith: { a, _ in a })
+        for r in remote {
+            let k = Engine.key(r)
+            if var local = byKey[k] {
+                if local.handFixed != true, r.lat != nil, (r.exact == true || local.lat == nil) {
+                    local.lat = r.lat; local.lon = r.lon; local.exact = r.exact
+                }
+                byKey[k] = local
+            } else { byKey[k] = r }
+        }
+        let order = cameras.map(Engine.key)
+        cameras = order.compactMap { byKey.removeValue(forKey: $0) } + byKey.values.sorted { $0.council < $1.council }
+        save(cameras, "cameras-placed.json")
+    }
+
     // Find each camera's position once, from OpenStreetMap, then keep it on the phone
     @Published var placing = false
 
     func placeCameras(force: Bool = false) async {
         if placing { return }
         placing = true; defer { placing = false }
+        progress = "Downloading exact positions…"
+        await syncFromGitHub()
         if !cameras.contains(where: { $0.council == "Barnet" }) { await loadBarnet() }
-        if force { for i in cameras.indices { cameras[i].lat = nil; cameras[i].exact = nil } }
+        if force { for i in cameras.indices where cameras[i].handFixed != true { cameras[i].lat = nil; cameras[i].exact = nil } ; await syncFromGitHub() }
         // Anything not yet placed is tried again each time the app opens
         // Also retry junctions that only have a rough position, to get the exact corner
-        let todo = cameras.indices.filter { cameras[$0].lat == nil || (cameras[$0].exact != true && !cameras[$0].b.isEmpty) }
+        let todo = cameras.indices.filter { cameras[$0].lat == nil }
         var n = 0, failed = 0
         for i in todo {
             n += 1
@@ -133,7 +160,8 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
             try? await Task.sleep(nanoseconds: 1_100_000_000)
         }
         let placed = cameras.filter { $0.lat != nil }.count
-        progress = "\(placed) cameras ready, plus \(pins.count) of your pins"
+        let exact = cameras.filter { $0.exact == true }.count
+        progress = "\(placed) cameras ready (\(exact) exact), plus \(pins.count) of your pins"
     }
 
     // "London Borough of Hammersmith and Fulham" -> "Hammersmith and Fulham"
@@ -215,7 +243,8 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         if c.pinned == true, let i = pins.firstIndex(where: { $0.id == c.id }) {
             pins[i].lat = lat; pins[i].lon = lon; save(pins, "pins.json")
         } else if let i = cameras.firstIndex(where: { $0.id == c.id }) {
-            cameras[i].lat = lat; cameras[i].lon = lon; cameras[i].exact = true; save(cameras, "cameras-placed.json")
+            cameras[i].lat = lat; cameras[i].lon = lon; cameras[i].exact = true; cameras[i].handFixed = true
+            save(cameras, "cameras-placed.json")
         }
         lastSaid[c.id] = nil
     }
@@ -261,12 +290,13 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         nearest = Array(sorted.prefix(6))
         guard let (c, m) = sorted.first, m < warnDistance else { alertMetres = nil; alertText = ""; return }
         alertMetres = m
-        alertText = "\(c.name): \(c.spokenType)"
+        let k = Kind.of(c)
+        alertText = "\(k.label)\n\(c.name)"
         if let t = lastSaid[c.id], Date().timeIntervalSince(t) < 600 { return }
         lastSaid[c.id] = Date()
-        speak("Camera ahead. \(c.name). \(c.spokenType).")
+        speak("\(k.label) camera ahead. \(c.name).")
         let n = UNMutableNotificationContent()
-        n.title = "Camera ahead"; n.body = "\(c.name), \(Int(m)) m. \(c.spokenType)"; n.sound = .default
+        n.title = "Camera ahead"; n.body = "\(k.label): \(c.name), \(Int(m)) m"; n.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: c.id, content: n, trigger: nil))
     }
 

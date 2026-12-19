@@ -58,9 +58,36 @@ final class RulesFinder {
     private var loadedAround: CLLocation?
     private var busy = false
 
-    // Reload when we've moved 1.5 km from the last place we looked
+    private var offline: [RoadRule] = []
+    private var offlineTried = false
+
+    struct Stored: Codable { let id: Int; let name: String; let what: String; let hours: String?; let pts: [[Double]] }
+
+    // West London road rules worked out weekly on GitHub; saved on the phone so they work without signal
+    private func loadOffline() async {
+        offlineTried = true
+        let file = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("rules.json")
+        if let url = URL(string: Engine.dataURL + "rules.json"),
+           let (d, resp) = try? await URLSession.shared.data(from: url), (resp as? HTTPURLResponse)?.statusCode == 200,
+           (try? JSONDecoder().decode([Stored].self, from: d)) != nil {
+            try? d.write(to: file)
+        }
+        guard let d = try? Data(contentsOf: file), let s = try? JSONDecoder().decode([Stored].self, from: d) else { return }
+        offline = s.map { RoadRule(id: $0.id, name: $0.name, what: $0.what, hours: $0.hours,
+                                   points: $0.pts.compactMap { $0.count == 2 ? CLLocation(latitude: $0[0], longitude: $0[1]) : nil }) }
+        if rules.isEmpty { rules = offline }
+    }
+
+    var offlineCount: Int { offline.count }
+
+    // Reload when we've moved from the last place we looked
     func refreshIfNeeded(_ here: CLLocation) async {
         if busy { return }
+        if !offlineTried { busy = true; await loadOffline(); busy = false }
+        // The weekly data covers west London; only ask the map server live outside it
+        let inArea = here.coordinate.latitude > 51.44 && here.coordinate.latitude < 51.64
+                  && here.coordinate.longitude > -0.46 && here.coordinate.longitude < -0.08
+        if inArea && !offline.isEmpty { rules = offline; return }
         if let c = loadedAround, c.distance(from: here) < 800 { return }
         busy = true; defer { busy = false }
         if let r = await fetch(around: here) { rules = r; loadedAround = here }
