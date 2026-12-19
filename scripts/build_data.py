@@ -85,19 +85,37 @@ def barnet_rows():
     return out
 
 
-def cameras():
+def cameras(deadline):
     base = json.load(open("CameraAlerts/cameras.json"))
     try:
         base += barnet_rows()
     except Exception as e:
         print("barnet", e, file=sys.stderr)
+    # Pick up where the last run stopped: keep everything already worked out
+    try:
+        old = {(x["council"], x["a"], x.get("b", "")): x for x in json.load(open("data/cameras.json"))}
+        for c in base:
+            o = old.get((c["council"], c["a"], c.get("b", "")))
+            if o and o.get("lat") is not None and c.get("lat") is None:
+                c["lat"], c["lon"], c["exact"] = o["lat"], o["lon"], o.get("exact", False)
+                c["tried"] = o.get("tried", False)
+    except Exception:
+        pass
     for n, c in enumerate(base, 1):
+        if time.time() > deadline:
+            print("time's up, saving progress", flush=True)
+            break
+        # Done already: has a position, and either exact or the corner search was already tried
+        if c.get("lat") is not None and (c.get("exact") or not c.get("b") or c.get("tried")):
+            continue
         if c.get("lat") is None:
             place = "" if c["council"] == "Barnet" else (c.get("place") or "")
             p = nominatim(", ".join(x for x in [c["a"], place, borough(c), "London"] if x))
             if p:
                 c["lat"], c["lon"], c["exact"] = p[0], p[1], False
-            if c.get("b") and p:
+        p = (c["lat"], c["lon"]) if c.get("lat") is not None else None
+        if c.get("b") and p and not c.get("exact"):
+                c["tried"] = True
                 hit = junction(c["a"], c["b"], p)
                 if hit:
                     c["lat"], c["lon"], c["exact"] = hit[0], hit[1], True
@@ -137,7 +155,7 @@ def rules_tile(bb):
   way{bb}["highway"]["access"="no"]["psv"~"^(yes|designated)$"];
 );
 out tags geom;"""
-    els = overpass(q, timeout=90) or []
+    els = overpass(q, timeout=60, tries=1) or []
     out = []
     skip = {"footway", "cycleway", "path", "pedestrian", "steps", "bridleway", "service", "track"}
     for el in els:
@@ -166,10 +184,19 @@ out tags geom;"""
 
 
 if __name__ == "__main__":
-    c = cameras()
+    import os
+    start = time.time()
+    # Road rules first if there are none yet or they're a week old (they matter most for school streets)
+    try:
+        fresh = time.time() - float(open("data/rules_updated.txt").read().strip()) < 6 * 86400
+    except Exception:
+        fresh = False
+    if not fresh:
+        r = rules()
+        print("rules:", len(r), flush=True)
+        if r:
+            json.dump(r, open("data/rules.json", "w"), separators=(",", ":"))
+            open("data/rules_updated.txt", "w").write(str(time.time()))
+    c = cameras(deadline=start + 38 * 60)
     print("cameras:", len(c), "placed:", sum(1 for x in c if x.get("lat") is not None),
           "exact:", sum(1 for x in c if x.get("exact")), flush=True)
-    r = rules()
-    print("rules:", len(r), flush=True)
-    if r:
-        json.dump(r, open("data/rules.json", "w"), separators=(",", ":"))

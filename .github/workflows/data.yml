@@ -2,7 +2,7 @@ name: Update camera and road-rule data
 
 on:
   schedule:
-    - cron: "17 3 * * 1"   # every Monday early morning
+    - cron: "17 */4 * * *"   # every 4 hours: finishes the first full pass, then keeps data fresh
   workflow_dispatch:
   push:
     branches: [main]
