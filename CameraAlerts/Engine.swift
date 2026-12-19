@@ -123,9 +123,10 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
             progress = "Finding camera positions: \(n) of \(todo.count)\(failed > 0 ? " (\(failed) not found yet)" : "")\(Overpass.lastError.isEmpty ? "" : "\n" + Overpass.lastError)"
             let c = cameras[i]
             var hit: (Double, Double, Bool)? = nil
-            if !c.b.isEmpty, let area = c.area { hit = await junction(c.a, c.b, area) }
+            let near = await appleMaps(c)
+            if !c.b.isEmpty, let n = near { hit = await junction(c.a, c.b, aroundLat: n.0, lon: n.1) }
+            if hit == nil { hit = near }
             if hit == nil { hit = await road(c) }
-            if hit == nil { hit = await appleMaps(c) }
             if hit == nil { failed += 1 }
             if let h = hit { cameras[i].lat = h.0; cameras[i].lon = h.1; cameras[i].exact = h.2 } else { cameras[i].exact = false }
             save(cameras, "cameras-placed.json")
@@ -156,11 +157,17 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         return (co.latitude, co.longitude, false)
     }
 
-    private func junction(_ a: String, _ b: String, _ area: String) async -> (Double, Double, Bool)? {
-        let q = "[out:json][timeout:20];area[\"name\"=\"\(area)\"]->.a;way(area.a)[\"name\"=\"\(a)\"]->.w1;way(area.a)[\"name\"=\"\(b)\"]->.w2;node(w.w1)(w.w2);out 1;"
+    // Exact corner: look only within 600 m of where Apple Maps put it, which is quick for the map server
+    private func junction(_ a: String, _ b: String, aroundLat la: Double, lon lo: Double) async -> (Double, Double, Bool)? {
+        func esc(_ s: String) -> String { s.replacingOccurrences(of: "\"", with: "") }
+        let names = { (s: String) -> String in
+            // match "St John's" with either apostrophe style
+            esc(s).replacingOccurrences(of: "'", with: "['’]?")
+        }
+        let q = "[out:json][timeout:10];way(around:600,\(la),\(lo))[\"name\"~\"^\(names(a))$\",i]->.w1;way(around:600,\(la),\(lo))[\"name\"~\"^\(names(b))$\",i]->.w2;node(w.w1)(w.w2);out 1;"
         guard let e = await Overpass.query(q)?.first,
-              let la = e["lat"] as? Double, let lo = e["lon"] as? Double else { return nil }
-        return (la, lo, true)
+              let x = e["lat"] as? Double, let y = e["lon"] as? Double else { return nil }
+        return (x, y, true)
     }
 
     private func road(_ c: Camera) async -> (Double, Double, Bool)? {

@@ -61,7 +61,7 @@ final class RulesFinder {
     // Reload when we've moved 1.5 km from the last place we looked
     func refreshIfNeeded(_ here: CLLocation) async {
         if busy { return }
-        if let c = loadedAround, c.distance(from: here) < 1500 { return }
+        if let c = loadedAround, c.distance(from: here) < 800 { return }
         busy = true; defer { busy = false }
         if let r = await fetch(around: here) { rules = r; loadedAround = here }
     }
@@ -71,18 +71,18 @@ final class RulesFinder {
         let q = """
         [out:json][timeout:25];
         (
-          way(around:3000,\(la),\(lo))["highway"]["motor_vehicle"~"^(no|destination)$"];
-          way(around:3000,\(la),\(lo))["highway"]["motorcar"="no"];
-          way(around:3000,\(la),\(lo))["highway"]["motor_vehicle:conditional"];
-          way(around:3000,\(la),\(lo))["highway"]["motorcar:conditional"];
-          way(around:3000,\(la),\(lo))["highway"]["vehicle:conditional"];
-          way(around:3000,\(la),\(lo))["highway"="busway"];
-          way(around:3000,\(la),\(lo))["highway"]["access"="no"]["bus"~"^(yes|designated)$"];
-          way(around:3000,\(la),\(lo))["highway"]["access"="no"]["psv"~"^(yes|designated)$"];
+          way(around:1500,\(la),\(lo))["highway"]["motor_vehicle"~"^(no|destination)$"];
+          way(around:1500,\(la),\(lo))["highway"]["motorcar"="no"];
+          way(around:1500,\(la),\(lo))["highway"]["motor_vehicle:conditional"];
+          way(around:1500,\(la),\(lo))["highway"]["motorcar:conditional"];
+          way(around:1500,\(la),\(lo))["highway"]["vehicle:conditional"];
+          way(around:1500,\(la),\(lo))["highway"="busway"];
+          way(around:1500,\(la),\(lo))["highway"]["access"="no"]["bus"~"^(yes|designated)$"];
+          way(around:1500,\(la),\(lo))["highway"]["access"="no"]["psv"~"^(yes|designated)$"];
         );
         out tags geom;
         """
-        guard let els = await Overpass.query(q) else { return nil }
+        guard let els = await Overpass.query(q, wait: 30) else { return nil }
         return els.compactMap { e in
             guard let id = e["id"] as? Int, let tags = e["tags"] as? [String: String],
                   let geom = e["geometry"] as? [[String: Double]] else { return nil }
