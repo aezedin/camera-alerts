@@ -6,8 +6,8 @@
 "type": "School street, no motor vehicles, Mon to Fri 8:15 to 9:15 and 2:45 to 3:45",
 "area": "London Borough of Hounslow",
 "place": "Isleworth",
-"lat": 51.47233,
-"lon": -0.34776,
+"lat": 51.47236,
+"lon": -0.34795,
 "exact": true
 },
 {
@@ -30,8 +30,8 @@
 "b": "Rucklidge Avenue",
 "type": "Camera, don't turn",
 "area": "London Borough of Brent",
-"lat": 51.5365741,
-"lon": -0.2444463,
+"lat": 51.53657,
+"lon": -0.24445,
 "exact": true,
 "tried": false
 },
@@ -76,8 +76,8 @@
 "b": "York Street",
 "type": "52 vehicle ban",
 "area": "City of Westminster",
-"lat": 51.5209111,
-"lon": -0.156967,
+"lat": 51.52091,
+"lon": -0.15697,
 "exact": true,
 "tried": true
 },
@@ -87,8 +87,8 @@
 "b": "Brook Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5120155,
-"lon": -0.1722453,
+"lat": 51.51202,
+"lon": -0.17225,
 "exact": true,
 "tried": false
 },
@@ -98,9 +98,9 @@
 "b": "Baker Street",
 "type": "51 no entry",
 "area": "City of Westminster",
-"lat": 51.5213292,
-"lon": -0.1582705,
-"exact": false,
+"lat": 51.5215,
+"lon": -0.15723,
+"exact": true,
 "tried": true
 },
 {
@@ -109,9 +109,9 @@
 "b": "Gloucester Terrace",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5177746,
-"lon": -0.1810843,
-"exact": false,
+"lat": 51.51717,
+"lon": -0.18315,
+"exact": true,
 "tried": true
 },
 {
@@ -120,8 +120,8 @@
 "b": "Westbourne Terrace",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5175555,
-"lon": -0.1820322,
+"lat": 51.51756,
+"lon": -0.18203,
 "exact": true,
 "tried": false
 },
@@ -142,8 +142,8 @@
 "b": "Elizabeth Street",
 "type": "50 banned turn",
 "area": "City of Westminster",
-"lat": 51.4925248,
-"lon": -0.147804,
+"lat": 51.49252,
+"lon": -0.1478,
 "exact": true,
 "tried": true
 },
@@ -153,9 +153,9 @@
 "b": "Southwick Street",
 "type": "32 restricted turn",
 "area": "City of Westminster",
-"lat": 51.516123,
-"lon": -0.1680114,
-"exact": false,
+"lat": 51.51587,
+"lon": -0.16916,
+"exact": true,
 "tried": true
 },
 {
@@ -164,9 +164,9 @@
 "b": "Cranbourn Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5104811,
-"lon": -0.1283785,
-"exact": false,
+"lat": 51.51132,
+"lon": -0.12839,
+"exact": true,
 "tried": true
 },
 {
@@ -175,9 +175,9 @@
 "b": "Ebury Bridge Road",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.488337,
-"lon": -0.1537904,
-"exact": false,
+"lat": 51.48708,
+"lon": -0.15174,
+"exact": true,
 "tried": true
 },
 {
@@ -197,8 +197,8 @@
 "b": "Savile Row",
 "type": "32 restricted turn",
 "area": "City of Westminster",
-"lat": 51.5122748,
-"lon": -0.1418331,
+"lat": 51.51227,
+"lon": -0.14183,
 "exact": true,
 "tried": false
 },
@@ -219,9 +219,9 @@
 "b": "Carlisle Street",
 "type": "53 pedestrian zone",
 "area": "City of Westminster",
-"lat": 51.5123792,
-"lon": -0.1316285,
-"exact": false,
+"lat": 51.51498,
+"lon": -0.13337,
+"exact": true,
 "tried": true
 },
 {
@@ -230,9 +230,9 @@
 "b": "Marylebone High Street",
 "type": "50 banned turn",
 "area": "City of Westminster",
-"lat": 51.5224392,
-"lon": -0.1512494,
-"exact": false,
+"lat": 51.52243,
+"lon": -0.15122,
+"exact": true,
 "tried": true
 },
 {
@@ -252,9 +252,9 @@
 "b": "Bishop's Bridge Road",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5161414,
-"lon": -0.1778569,
-"exact": false,
+"lat": 51.51794,
+"lon": -0.18044,
+"exact": true,
 "tried": true
 },
 {
@@ -285,9 +285,9 @@
 "b": "Saltram Crescent",
 "type": "51 no entry",
 "area": "City of Westminster",
-"lat": 51.5272735,
-"lon": -0.2013553,
-"exact": false,
+"lat": 51.53206,
+"lon": -0.20272,
+"exact": true,
 "tried": true
 },
 {
@@ -296,8 +296,8 @@
 "b": "Siddons Lane",
 "type": "51 no entry",
 "area": "City of Westminster",
-"lat": 51.5240364,
-"lon": -0.1595675,
+"lat": 51.52404,
+"lon": -0.15957,
 "exact": true,
 "tried": false
 },
@@ -307,9 +307,9 @@
 "b": "Gloucester Place",
 "type": "32 restricted turn",
 "area": "City of Westminster",
-"lat": 51.5166224,
-"lon": -0.160288,
-"exact": false,
+"lat": 51.51709,
+"lon": -0.15753,
+"exact": true,
 "tried": true
 },
 {
@@ -318,9 +318,9 @@
 "b": "Park Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5128078,
-"lon": -0.1543485,
-"exact": false,
+"lat": 51.51261,
+"lon": -0.15544,
+"exact": true,
 "tried": true
 },
 {
@@ -329,9 +329,9 @@
 "b": "Elgin Avenue",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5199922,
-"lon": -0.1904752,
-"exact": false,
+"lat": 51.5242,
+"lon": -0.2015,
+"exact": true,
 "tried": true
 },
 {
@@ -340,8 +340,8 @@
 "b": "Sutherland Avenue",
 "type": "31 box / 52 vehicle ban",
 "area": "City of Westminster",
-"lat": 51.5229307,
-"lon": -0.194614,
+"lat": 51.52293,
+"lon": -0.19461,
 "exact": true,
 "tried": false
 },
@@ -351,8 +351,8 @@
 "b": "Bayswater Road",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5124736,
-"lon": -0.1675695,
+"lat": 51.51247,
+"lon": -0.16757,
 "exact": true,
 "tried": false
 },
@@ -362,9 +362,9 @@
 "b": "Ponsonby Place",
 "type": "50 banned turn",
 "area": "City of Westminster",
-"lat": 51.492212,
-"lon": -0.1281648,
-"exact": false,
+"lat": 51.48995,
+"lon": -0.13004,
+"exact": true,
 "tried": true
 },
 {
@@ -373,9 +373,9 @@
 "b": "Ponsonby Terrace",
 "type": "50 banned turn",
 "area": "City of Westminster",
-"lat": 51.492212,
-"lon": -0.1281648,
-"exact": false,
+"lat": 51.48972,
+"lon": -0.13032,
+"exact": true,
 "tried": true
 },
 {
@@ -384,9 +384,9 @@
 "b": "Mortimer Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5178659,
-"lon": -0.1432381,
-"exact": false,
+"lat": 51.51737,
+"lon": -0.14286,
+"exact": true,
 "tried": true
 },
 {
@@ -417,8 +417,8 @@
 "b": "Loudoun Road",
 "type": "51 no entry",
 "area": "City of Westminster",
-"lat": 51.535401,
-"lon": -0.1782524,
+"lat": 51.5354,
+"lon": -0.17825,
 "exact": true,
 "tried": false
 },
@@ -428,8 +428,8 @@
 "b": "Maddox Street",
 "type": "32 restricted turn",
 "area": "City of Westminster",
-"lat": 51.5127338,
-"lon": -0.1425571,
+"lat": 51.51273,
+"lon": -0.14256,
 "exact": true,
 "tried": false
 },
@@ -439,9 +439,9 @@
 "b": "Goodge Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5177205,
-"lon": -0.1409417,
-"exact": false,
+"lat": 51.51889,
+"lon": -0.13694,
+"exact": true,
 "tried": true
 },
 {
@@ -450,9 +450,9 @@
 "b": "Great Portland Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5177205,
-"lon": -0.1409417,
-"exact": false,
+"lat": 51.51766,
+"lon": -0.14155,
+"exact": true,
 "tried": true
 },
 {
@@ -461,9 +461,9 @@
 "b": "Kinnerton Street",
 "type": "53 pedestrian zone",
 "area": "City of Westminster",
-"lat": 51.4991417,
-"lon": -0.1570153,
-"exact": false,
+"lat": 51.49948,
+"lon": -0.15642,
+"exact": true,
 "tried": true
 },
 {
@@ -472,9 +472,9 @@
 "b": "Portland Place",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5198418,
-"lon": -0.1442954,
-"exact": false,
+"lat": 51.51977,
+"lon": -0.14471,
+"exact": true,
 "tried": true
 },
 {
@@ -483,9 +483,9 @@
 "b": "Whitehall Place",
 "type": "51 no entry",
 "area": "City of Westminster",
-"lat": 51.5070535,
-"lon": -0.1253842,
-"exact": false,
+"lat": 51.50665,
+"lon": -0.12338,
+"exact": true,
 "tried": true
 },
 {
@@ -494,8 +494,8 @@
 "b": "North Row",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5131446,
-"lon": -0.1556904,
+"lat": 51.51314,
+"lon": -0.15569,
 "exact": true,
 "tried": false
 },
@@ -505,8 +505,8 @@
 "b": "Dover Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5074471,
-"lon": -0.1412506,
+"lat": 51.50745,
+"lon": -0.14125,
 "exact": true,
 "tried": true
 },
@@ -516,8 +516,8 @@
 "b": "Berkeley Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5071738,
-"lon": -0.1420668,
+"lat": 51.50717,
+"lon": -0.14207,
 "exact": true,
 "tried": true
 },
@@ -527,9 +527,9 @@
 "b": "Bolton Street",
 "type": "31 box / 51 no entry",
 "area": "City of Westminster",
-"lat": 51.5072747,
-"lon": -0.14161,
-"exact": false,
+"lat": 51.50652,
+"lon": -0.14353,
+"exact": true,
 "tried": true
 },
 {
@@ -538,9 +538,9 @@
 "b": "Brick Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5072747,
-"lon": -0.14161,
-"exact": false,
+"lat": 51.50495,
+"lon": -0.14621,
+"exact": true,
 "tried": true
 },
 {
@@ -549,9 +549,9 @@
 "b": "Half Moon Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5072747,
-"lon": -0.14161,
-"exact": false,
+"lat": 51.50591,
+"lon": -0.14442,
+"exact": true,
 "tried": true
 },
 {
@@ -560,8 +560,8 @@
 "b": "Porchester Square",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5172192,
-"lon": -0.1881908,
+"lat": 51.51722,
+"lon": -0.18819,
 "exact": true,
 "tried": false
 },
@@ -571,9 +571,9 @@
 "b": "Eastbourne Terrace",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5154795,
-"lon": -0.175365,
-"exact": false,
+"lat": 51.51518,
+"lon": -0.17636,
+"exact": true,
 "tried": true
 },
 {
@@ -582,9 +582,9 @@
 "b": "Tachbrook Street",
 "type": "51 no entry",
 "area": "City of Westminster",
-"lat": 51.4896856,
-"lon": -0.133399,
-"exact": false,
+"lat": 51.48911,
+"lon": -0.13388,
+"exact": true,
 "tried": true
 },
 {
@@ -593,9 +593,9 @@
 "b": "Vincent Square",
 "type": "52 vehicle ban",
 "area": "City of Westminster",
-"lat": 51.4955556,
-"lon": -0.1356321,
-"exact": false,
+"lat": 51.49487,
+"lon": -0.13624,
+"exact": true,
 "tried": true
 },
 {
@@ -604,9 +604,9 @@
 "b": "Coventry Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5120759,
-"lon": -0.131796,
-"exact": false,
+"lat": 51.51007,
+"lon": -0.13449,
+"exact": true,
 "tried": true
 },
 {
@@ -615,9 +615,9 @@
 "b": "Denman Street",
 "type": "32 restricted turn",
 "area": "City of Westminster",
-"lat": 51.5120759,
-"lon": -0.131796,
-"exact": false,
+"lat": 51.51074,
+"lon": -0.13398,
+"exact": true,
 "tried": true
 },
 {
@@ -626,9 +626,9 @@
 "b": "Gerrard Place",
 "type": "50 banned turn",
 "area": "City of Westminster",
-"lat": 51.5120759,
-"lon": -0.131796,
-"exact": false,
+"lat": 51.5126,
+"lon": -0.13041,
+"exact": true,
 "tried": true
 },
 {
@@ -637,9 +637,9 @@
 "b": "Great Windmill Street",
 "type": "32 restricted turn",
 "area": "City of Westminster",
-"lat": 51.5120759,
-"lon": -0.131796,
-"exact": false,
+"lat": 51.51085,
+"lon": -0.13387,
+"exact": true,
 "tried": true
 },
 {
@@ -648,9 +648,9 @@
 "b": "Greek Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5120759,
-"lon": -0.131796,
-"exact": false,
+"lat": 51.51276,
+"lon": -0.12997,
+"exact": true,
 "tried": true
 },
 {
@@ -659,9 +659,9 @@
 "b": "Ashmore Road",
 "type": "51 no entry",
 "area": "City of Westminster",
-"lat": 51.5247669,
-"lon": -0.1899314,
-"exact": false,
+"lat": 51.52878,
+"lon": -0.20253,
+"exact": true,
 "tried": false
 },
 {
@@ -681,8 +681,8 @@
 "b": "Glentworth Street",
 "type": "51 no entry",
 "area": "City of Westminster",
-"lat": 51.5240364,
-"lon": -0.1595675,
+"lat": 51.52404,
+"lon": -0.15957,
 "exact": true,
 "tried": false
 },
@@ -692,9 +692,9 @@
 "b": "St Martin's Place",
 "type": "50 banned turn",
 "area": "City of Westminster",
-"lat": 51.5101244,
-"lon": -0.1269178,
-"exact": false,
+"lat": 51.5095,
+"lon": -0.12694,
+"exact": true,
 "tried": false
 },
 {
@@ -703,8 +703,8 @@
 "b": "Victoria Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.4978381,
-"lon": -0.1339995,
+"lat": 51.49784,
+"lon": -0.134,
 "exact": true,
 "tried": false
 },
@@ -714,9 +714,9 @@
 "b": "Villiers Street",
 "type": "31 box junction (Charing Cross station)",
 "area": "City of Westminster",
-"lat": 51.5082911,
-"lon": -0.1259168,
-"exact": false,
+"lat": 51.50874,
+"lon": -0.12497,
+"exact": true,
 "tried": false
 },
 {
@@ -725,9 +725,9 @@
 "b": "Churton Street",
 "type": "53 pedestrian zone",
 "area": "City of Westminster",
-"lat": 51.4902396,
-"lon": -0.1365197,
-"exact": false,
+"lat": 51.49195,
+"lon": -0.13841,
+"exact": true,
 "tried": false
 },
 {
@@ -736,9 +736,9 @@
 "b": "Marylebone Road",
 "type": "52 vehicle ban",
 "area": "City of Westminster",
-"lat": 51.5210572,
-"lon": -0.1609101,
-"exact": false,
+"lat": 51.52135,
+"lon": -0.16116,
+"exact": true,
 "tried": false
 },
 {
@@ -747,9 +747,9 @@
 "b": "Beeston Place",
 "type": "51 no entry",
 "area": "City of Westminster",
-"lat": 51.4977083,
-"lon": -0.1449346,
-"exact": false,
+"lat": 51.49781,
+"lon": -0.14567,
+"exact": true,
 "tried": false
 },
 {
@@ -758,9 +758,9 @@
 "b": "Palace Street",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.4979805,
-"lon": -0.1335911,
-"exact": false,
+"lat": 51.49697,
+"lon": -0.13927,
+"exact": true,
 "tried": false
 },
 {
@@ -769,9 +769,9 @@
 "b": "Bayswater Road",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5125081,
-"lon": -0.1749031,
-"exact": false,
+"lat": 51.51187,
+"lon": -0.17402,
+"exact": true,
 "tried": false
 },
 {
@@ -780,9 +780,9 @@
 "b": "Chilworth Street",
 "type": "50 banned turn",
 "area": "City of Westminster",
-"lat": 51.5168254,
-"lon": -0.1809928,
-"exact": false,
+"lat": 51.51563,
+"lon": -0.17925,
+"exact": true,
 "tried": false
 },
 {
@@ -791,9 +791,9 @@
 "b": "Craven Road",
 "type": "31 box junction",
 "area": "City of Westminster",
-"lat": 51.5168254,
-"lon": -0.1809928,
-"exact": false,
+"lat": 51.51447,
+"lon": -0.17762,
+"exact": true,
 "tried": false
 },
 {
@@ -901,9 +901,9 @@
 "b": "Jesmond Avenue",
 "type": "Bus lane camera",
 "area": "London Borough of Brent",
-"lat": 51.5517642,
-"lon": -0.3107173,
-"exact": false,
+"lat": 51.55135,
+"lon": -0.28349,
+"exact": true,
 "tried": false
 },
 {
@@ -1588,7 +1588,10 @@
 "b": "",
 "type": "Camera on this road (older list)",
 "area": "London Borough of Ealing",
-"place": "Northolt"
+"place": "Northolt",
+"lat": 51.5352229,
+"lon": -0.3939187,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1596,7 +1599,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 5pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6140172,
+"lon": -0.2554604,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1604,7 +1610,10 @@
 "b": "Edgware",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Edgware"
+"place": "Edgware",
+"lat": 51.6470305,
+"lon": -0.1854103,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1612,7 +1621,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 5pm & Sat 8am to 1pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6437879,
+"lon": -0.1814256,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1620,7 +1632,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.5990536,
+"lon": -0.2416943,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1628,7 +1643,10 @@
 "b": "Station Road",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Station Road"
+"place": "Station Road",
+"lat": 51.57786,
+"lon": -0.23993,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -1636,7 +1654,10 @@
 "b": "Cool Oak Lane",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Cool Oak Lane"
+"place": "Cool Oak Lane",
+"lat": 51.5772279,
+"lon": -0.2392725,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1644,7 +1665,10 @@
 "b": "Kara Way",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Kara Way"
+"place": "Kara Way",
+"lat": 51.55877,
+"lon": -0.21784,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -1652,7 +1676,10 @@
 "b": "Superstore Access Road",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Superstore Access Road"
+"place": "Superstore Access Road",
+"lat": 51.5568736,
+"lon": -0.215134,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1692,7 +1719,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 12pm to 1:30pm & 2:45pm to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.571974,
+"lon": -0.2083216,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1700,7 +1730,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.5881284,
+"lon": -0.1839879,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1716,7 +1749,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 7pm & Sat 8am to 2pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.5799313,
+"lon": -0.2362931,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1732,7 +1768,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 5pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.5857489,
+"lon": -0.22781,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1740,7 +1779,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8:30am to 4:30pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.5883112,
+"lon": -0.2309072,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1748,7 +1790,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.5912156,
+"lon": -0.1751611,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1756,7 +1801,10 @@
 "b": "Nether St And Chaville Way",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Nether St And Chaville Way"
+"place": "Nether St And Chaville Way",
+"lat": 51.6143498,
+"lon": -0.1767735,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1772,7 +1820,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6025167,
+"lon": -0.1743766,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1780,7 +1831,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 6pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.5988974,
+"lon": -0.1794944,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1788,7 +1842,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 5pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6553623,
+"lon": -0.2084424,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1796,7 +1853,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 6pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.617075,
+"lon": -0.150669,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1804,7 +1864,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.5868863,
+"lon": -0.2443714,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1812,7 +1875,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6037526,
+"lon": -0.1780957,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1820,7 +1886,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.618894,
+"lon": -0.1908271,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1844,7 +1913,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 5pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6268314,
+"lon": -0.1731329,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1868,7 +1940,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6323506,
+"lon": -0.1360233,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1876,7 +1951,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 12pm to 1:30pm & 2:45pm to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6442534,
+"lon": -0.1550317,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1884,7 +1962,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6496016,
+"lon": -0.1673325,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1892,7 +1973,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6488502,
+"lon": -0.1943982,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1900,7 +1984,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.645769,
+"lon": -0.1808421,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1908,7 +1995,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 6:30pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6457678,
+"lon": -0.2172816,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1916,7 +2006,10 @@
 "b": "Depot Approach",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Depot Approach"
+"place": "Depot Approach",
+"lat": 51.5578,
+"lon": -0.21666,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -1924,7 +2017,10 @@
 "b": "Broadwalk Approach Road",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Broadwalk Approach Road"
+"place": "Broadwalk Approach Road",
+"lat": 51.6470305,
+"lon": -0.1854103,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1932,7 +2028,10 @@
 "b": "Temple Fortune Lane",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Temple Fortune Lane"
+"place": "Temple Fortune Lane",
+"lat": 51.58191,
+"lon": -0.19905,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -1940,7 +2039,10 @@
 "b": "Bridge Lane",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Bridge Lane"
+"place": "Bridge Lane",
+"lat": 51.58221,
+"lon": -0.1992,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -1956,7 +2058,10 @@
 "b": "Golders Green Road",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Golders Green Road"
+"place": "Golders Green Road",
+"lat": 51.57164,
+"lon": -0.19547,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -1964,7 +2069,10 @@
 "b": "",
 "type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.5859292,
+"lon": -0.1976273,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1972,7 +2080,10 @@
 "b": "Kingsbury Rd  & Rookery Way",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Kingsbury Rd  & Rookery Way"
+"place": "Kingsbury Rd  & Rookery Way",
+"lat": 51.5840727,
+"lon": -0.2419456,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1980,7 +2091,10 @@
 "b": "St Georges Road",
 "type": "Failing to comply with a no entry restriction, At all times",
 "area": "London Borough of Barnet",
-"place": "St Georges Road"
+"place": "St Georges Road",
+"lat": 51.5806293,
+"lon": -0.2007416,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -1996,7 +2110,10 @@
 "b": "Between Tube Station And East End Road",
 "type": "Being in a bus lane, At all times",
 "area": "London Borough of Barnet",
-"place": "Between Tube Station And East End Road"
+"place": "Between Tube Station And East End Road",
+"lat": 51.6319782,
+"lon": -0.1754502,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2004,7 +2121,10 @@
 "b": "",
 "type": "Failing to comply with a no entry restriction, At all times",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6404699,
+"lon": -0.1707959,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2012,7 +2132,10 @@
 "b": "St Albans Road",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "St Albans Road"
+"place": "St Albans Road",
+"lat": 51.6562,
+"lon": -0.20186,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -2020,7 +2143,10 @@
 "b": "",
 "type": "Failing to comply with a no entry restriction, At all times",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6171437,
+"lon": -0.1680151,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2028,7 +2154,10 @@
 "b": "Ravensdale Avenue",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Ravensdale Avenue"
+"place": "Ravensdale Avenue",
+"lat": 51.61831,
+"lon": -0.17673,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -2036,7 +2165,10 @@
 "b": "",
 "type": "Failing to comply with a prohibition on certain types of vehicle: goods vehicles exceeding max gross weight indicated, At all times",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6231094,
+"lon": -0.1490518,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2044,7 +2176,10 @@
 "b": "",
 "type": "Failing to comply with a prohibition on certain types of vehicle: goods vehicles exceeding max gross weight indicated, At all times",
 "area": "London Borough of Barnet",
-"place": null
+"place": null,
+"lat": 51.6226227,
+"lon": -0.1484951,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2060,7 +2195,10 @@
 "b": "Purbeck Drive",
 "type": "Failing to comply with a no entry restriction, At all times",
 "area": "London Borough of Barnet",
-"place": "Purbeck Drive"
+"place": "Purbeck Drive",
+"lat": 51.56753,
+"lon": -0.21368,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -2076,7 +2214,10 @@
 "b": "Barnfield Rd",
 "type": "Failing to comply with a no entry restriction, At all times",
 "area": "London Borough of Barnet",
-"place": "Barnfield Rd"
+"place": "Barnfield Rd",
+"lat": 51.6011782,
+"lon": -0.261323,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2084,7 +2225,10 @@
 "b": "Market Lane",
 "type": "Failing to comply with a no entry restriction, At all times",
 "area": "London Borough of Barnet",
-"place": "Market Lane"
+"place": "Market Lane",
+"lat": 51.60166,
+"lon": -0.26475,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -2116,7 +2260,10 @@
 "b": "Junction Tillingbourne Gdns",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Junction Tillingbourne Gdns"
+"place": "Junction Tillingbourne Gdns",
+"lat": 51.6016552,
+"lon": -0.1932257,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2124,7 +2271,10 @@
 "b": "Ambulance Station Entrance",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Ambulance Station Entrance"
+"place": "Ambulance Station Entrance",
+"lat": 51.6061243,
+"lon": -0.150596,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2140,7 +2290,10 @@
 "b": "Eastbound",
 "type": "Failing to comply with a no entry restriction, At all times",
 "area": "London Borough of Barnet",
-"place": "Eastbound"
+"place": "Eastbound",
+"lat": 51.6253305,
+"lon": -0.2578446,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2148,7 +2301,10 @@
 "b": "From Ellesmere Avenue",
 "type": "Failing to comply with a no entry restriction, At all times",
 "area": "London Borough of Barnet",
-"place": "From Ellesmere Avenue"
+"place": "From Ellesmere Avenue",
+"lat": 51.6437879,
+"lon": -0.1814256,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2156,7 +2312,10 @@
 "b": "Wood Street",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Wood Street"
+"place": "Wood Street",
+"lat": 51.65319,
+"lon": -0.20041,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -2164,7 +2323,10 @@
 "b": "West Hendon Broadway",
 "type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
 "area": "London Borough of Barnet",
-"place": "West Hendon Broadway"
+"place": "West Hendon Broadway",
+"lat": 51.58029,
+"lon": -0.24281,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -2172,7 +2334,10 @@
 "b": "Cricklewood Broadway",
 "type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
 "area": "London Borough of Barnet",
-"place": "Cricklewood Broadway"
+"place": "Cricklewood Broadway",
+"lat": 51.56139,
+"lon": -0.22048,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -2188,7 +2353,10 @@
 "b": "20M North Of",
 "type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
 "area": "London Borough of Barnet",
-"place": "20M North Of"
+"place": "20M North Of",
+"lat": 51.5840727,
+"lon": -0.2419456,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2196,7 +2364,10 @@
 "b": "S",
 "type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
 "area": "London Borough of Barnet",
-"place": "S"
+"place": "S",
+"lat": 51.607461,
+"lon": -0.2754135,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2204,7 +2375,10 @@
 "b": "Rushgrove Avenue",
 "type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
 "area": "London Borough of Barnet",
-"place": "Rushgrove Avenue"
+"place": "Rushgrove Avenue",
+"lat": 51.5840727,
+"lon": -0.2419456,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2212,7 +2386,10 @@
 "b": "Junc",
 "type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
 "area": "London Borough of Barnet",
-"place": "Junc"
+"place": "Junc",
+"lat": 51.5606112,
+"lon": -0.219717,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2228,7 +2405,10 @@
 "b": "Cricklewood Lane",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Cricklewood Lane"
+"place": "Cricklewood Lane",
+"lat": 51.55682,
+"lon": -0.21536,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -2236,7 +2416,10 @@
 "b": "Btw Garratt Road",
 "type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
 "area": "London Borough of Barnet",
-"place": "Btw Garratt Road"
+"place": "Btw Garratt Road",
+"lat": 51.607461,
+"lon": -0.2754135,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2348,7 +2531,10 @@
 "b": "Between Watling Av &  Burnt Oak Broadway",
 "type": "Failing to comply with a one-way \nrestriction, At all times",
 "area": "London Borough of Barnet",
-"place": "Between Watling Av &  Burnt Oak Broadway"
+"place": "Between Watling Av &  Burnt Oak Broadway",
+"lat": 51.6016106,
+"lon": -0.264663,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2388,7 +2574,10 @@
 "b": "Eastbound",
 "type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 14:45 - 15:45",
 "area": "London Borough of Barnet",
-"place": "Eastbound"
+"place": "Eastbound",
+"lat": 51.6012717,
+"lon": -0.2425429,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2404,7 +2593,10 @@
 "b": "North Of The Crescent",
 "type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:00 - 09:00 and 14:45-15:45",
 "area": "London Borough of Barnet",
-"place": "North Of The Crescent"
+"place": "North Of The Crescent",
+"lat": 51.6477885,
+"lon": -0.1639231,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2412,7 +2604,10 @@
 "b": "South Of The Ridgeway",
 "type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:00 - 09:00 and 14:45-15:45",
 "area": "London Borough of Barnet",
-"place": "South Of The Ridgeway"
+"place": "South Of The Ridgeway",
+"lat": 51.6187231,
+"lon": -0.1542553,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2428,7 +2623,10 @@
 "b": "North Of Holly Park Road",
 "type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:30 - 09:15 and 15:00 - 15:45",
 "area": "London Borough of Barnet",
-"place": "North Of Holly Park Road"
+"place": "North Of Holly Park Road",
+"lat": 51.617075,
+"lon": -0.150669,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2460,7 +2658,10 @@
 "b": "South Of Somerton Road",
 "type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 15:00 - 16:00",
 "area": "London Borough of Barnet",
-"place": "South Of Somerton Road"
+"place": "South Of Somerton Road",
+"lat": 51.5620203,
+"lon": -0.2070901,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2468,7 +2669,10 @@
 "b": "North Of Wentworth Avenue",
 "type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 15:00 - 16:00",
 "area": "London Borough of Barnet",
-"place": "North Of Wentworth Avenue"
+"place": "North Of Wentworth Avenue",
+"lat": 51.6085443,
+"lon": -0.1859034,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2492,7 +2696,10 @@
 "b": "West Of Thyra Grove",
 "type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 15:00 - 16:00",
 "area": "London Borough of Barnet",
-"place": "West Of Thyra Grove"
+"place": "West Of Thyra Grove",
+"lat": 51.6107837,
+"lon": -0.1849411,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2500,7 +2707,10 @@
 "b": "Southeast Bound",
 "type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
 "area": "London Borough of Barnet",
-"place": "Southeast Bound"
+"place": "Southeast Bound",
+"lat": 51.6544713,
+"lon": -0.2016101,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2508,7 +2718,10 @@
 "b": "Northwest Bound",
 "type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
 "area": "London Borough of Barnet",
-"place": "Northwest Bound"
+"place": "Northwest Bound",
+"lat": 51.6544713,
+"lon": -0.2016101,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2516,7 +2729,10 @@
 "b": "Northeast Bound",
 "type": "Being in a bus lane, Mon-Sat 7am-10am",
 "area": "London Borough of Barnet",
-"place": "Northeast Bound"
+"place": "Northeast Bound",
+"lat": 51.6124696,
+"lon": -0.1777588,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2524,7 +2740,10 @@
 "b": "Southwest Bound",
 "type": "Being in a bus lane, Mon-Sat  4pm-7pm",
 "area": "London Borough of Barnet",
-"place": "Southwest Bound"
+"place": "Southwest Bound",
+"lat": 51.6124696,
+"lon": -0.1777588,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2548,7 +2767,10 @@
 "b": "Herbert Road",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Herbert Road"
+"place": "Herbert Road",
+"lat": 51.57872,
+"lon": -0.24087,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -2556,7 +2778,10 @@
 "b": "Ravenstone Road",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Ravenstone Road"
+"place": "Ravenstone Road",
+"lat": 51.57907,
+"lon": -0.24129,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -2564,7 +2789,10 @@
 "b": "Garrick Road",
 "type": "Entering and stopping in a box junction when prohibited, At all times",
 "area": "London Borough of Barnet",
-"place": "Garrick Road"
+"place": "Garrick Road",
+"lat": 51.58029,
+"lon": -0.24281,
+"exact": true
 },
 {
 "council": "Barnet",
@@ -2572,7 +2800,10 @@
 "b": "South Of",
 "type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
 "area": "London Borough of Barnet",
-"place": "South Of"
+"place": "South Of",
+"lat": 51.5772279,
+"lon": -0.2392725,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2580,7 +2811,10 @@
 "b": "Opposite Loring Road",
 "type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:30 - 09:15 and 15:00 - 15:45",
 "area": "London Borough of Barnet",
-"place": "Opposite Loring Road"
+"place": "Opposite Loring Road",
+"lat": 51.6267181,
+"lon": -0.1681455,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2588,7 +2822,10 @@
 "b": "Opposite Pollard Road",
 "type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:30 - 09:15 and 15:00 - 15:45",
 "area": "London Borough of Barnet",
-"place": "Opposite Pollard Road"
+"place": "Opposite Pollard Road",
+"lat": 51.6267181,
+"lon": -0.1681455,
+"exact": false
 },
 {
 "council": "Barnet",
@@ -2596,6 +2833,9 @@
 "b": "East Of Lovegrove Way",
 "type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:30 - 09:15 and 15:00 - 15:45",
 "area": "London Borough of Barnet",
-"place": "East Of Lovegrove Way"
+"place": "East Of Lovegrove Way",
+"lat": 51.6268314,
+"lon": -0.1731329,
+"exact": false
 }
 ]
