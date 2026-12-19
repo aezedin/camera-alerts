@@ -271,12 +271,27 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         [.banner, .sound, .list]
     }
 
+    // Three alerts 2 seconds apart, so the watch buzzes three times and can't be mistaken for a message
+    func buzz(_ n: UNMutableNotificationContent, id: String) {
+        let c = UNUserNotificationCenter.current()
+        for (i, delay) in [0.0, 2.0, 4.0].enumerated() {
+            let trigger = delay == 0 ? nil : UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)
+            c.add(UNNotificationRequest(identifier: "\(id)-\(Date().timeIntervalSince1970)-\(i)", content: n, trigger: trigger))
+        }
+        // Tidy up: leave only one banner on the phone after the buzzing
+        DispatchQueue.main.asyncAfter(deadline: .now() + 8) {
+            c.getDeliveredNotifications { list in
+                let extra = list.filter { $0.request.identifier.hasPrefix(id) && !$0.request.identifier.hasSuffix("-0") }
+                c.removeDeliveredNotifications(withIdentifiers: extra.map(\.request.identifier))
+            }
+        }
+    }
+
     // Pretend warning 6 seconds from now, to check the watch buzzes
     func testAlert() {
         let n = UNMutableNotificationContent()
         n.title = "Test: camera ahead"; n.body = "If you can read this on your watch, warnings will reach it."; n.sound = .default
-        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "test-\(Date().timeIntervalSince1970)", content: n,
-                                                                    trigger: UNTimeIntervalNotificationTrigger(timeInterval: 6, repeats: false)))
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6) { self.buzz(n, id: "test") }
         speak("Test alert in 6 seconds. Lock your phone now.")
     }
 
@@ -304,7 +319,7 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         speak("Restricted road ahead. \(r.name). \(r.what).\(note.isEmpty ? " Don't turn in." : note)")
         let n = UNMutableNotificationContent()
         n.title = "Restricted road ahead"; n.body = "\(r.name), \(Int(m)) m. \(r.what).\(note)"; n.sound = .default
-        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: key, content: n, trigger: nil))
+        buzz(n, id: key)
     }
 
     private func check(_ l: CLLocation) {
@@ -322,7 +337,7 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         speak("\(k.label) camera ahead. \(c.name). \(c.nowNote)")
         let n = UNMutableNotificationContent()
         n.title = "Camera ahead"; n.body = "\(k.label): \(c.name), \(Int(m)) m"; n.sound = .default
-        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: c.id, content: n, trigger: nil))
+        buzz(n, id: c.id)
     }
 
     func speak(_ s: String) {
