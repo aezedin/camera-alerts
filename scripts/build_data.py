@@ -15,9 +15,9 @@ def get(url, data=None, timeout=120):
         return r.read()
 
 
-def overpass(q, timeout=90):
+def overpass(q, timeout=90, tries=2):
     for s in OVERPASS:
-        for attempt in range(2):
+        for attempt in range(tries):
             try:
                 body = urllib.parse.urlencode({"data": q}).encode()
                 return json.loads(get(s, body, timeout))["elements"]
@@ -45,11 +45,13 @@ def name_re(s):
     return s.replace("'", "['’]?").replace("\\'", "['’]?")
 
 
-def junction(a, b, area):
-    q = f'[out:json][timeout:60];area["name"="{area}"]->.x;way(area.x)["name"~"^{name_re(a)}$",i]->.w1;' \
-        f'way(area.x)["name"~"^{name_re(b)}$",i]->.w2;node(w.w1)(w.w2);out 1;'
-    els = overpass(q)
-    time.sleep(2)
+def junction(a, b, near):
+    """Exact corner: search only around a known nearby point, which is quick."""
+    la, lo = near
+    q = f'[out:json][timeout:25];way(around:900,{la},{lo})["name"~"^{name_re(a)}$",i]->.w1;' \
+        f'way(around:900,{la},{lo})["name"~"^{name_re(b)}$",i]->.w2;node(w.w1)(w.w2);out 1;'
+    els = overpass(q, timeout=35, tries=1)
+    time.sleep(1)
     if els:
         return els[0]["lat"], els[0]["lon"]
     return None
@@ -89,22 +91,20 @@ def cameras():
         base += barnet_rows()
     except Exception as e:
         print("barnet", e, file=sys.stderr)
-    done = 0
-    for c in base:
-        if c.get("lat") is not None:
-            continue
-        hit = None
-        if c.get("b") and c.get("area"):
-            hit = junction(c["a"], c["b"], c["area"])
-        if hit:
-            c["lat"], c["lon"], c["exact"] = hit[0], hit[1], True
-        else:
+    for n, c in enumerate(base, 1):
+        if c.get("lat") is None:
             place = "" if c["council"] == "Barnet" else (c.get("place") or "")
             p = nominatim(", ".join(x for x in [c["a"], place, borough(c), "London"] if x))
             if p:
                 c["lat"], c["lon"], c["exact"] = p[0], p[1], False
-        done += 1
-        print(done, c["a"], c.get("b"), c.get("lat"), c.get("exact"), flush=True)
+            if c.get("b") and p:
+                hit = junction(c["a"], c["b"], p)
+                if hit:
+                    c["lat"], c["lon"], c["exact"] = hit[0], hit[1], True
+        print(n, c["a"], c.get("b"), c.get("lat"), c.get("exact"), flush=True)
+        if n % 10 == 0:   # save as we go, so a cut-off run still keeps its work
+            json.dump(base, open("data/cameras.json", "w"), indent=0)
+    json.dump(base, open("data/cameras.json", "w"), indent=0)
     return base
 
 
@@ -169,7 +169,6 @@ if __name__ == "__main__":
     c = cameras()
     print("cameras:", len(c), "placed:", sum(1 for x in c if x.get("lat") is not None),
           "exact:", sum(1 for x in c if x.get("exact")), flush=True)
-    json.dump(c, open("data/cameras.json", "w"), indent=0)
     r = rules()
     print("rules:", len(r), flush=True)
     if r:
