@@ -1,0 +1,162 @@
+"""Runs weekly on GitHub: works out exact camera positions and west London road rules,
+so the phone app can download ready-made data instead of asking map servers itself."""
+import csv, io, json, re, sys, time, urllib.parse, urllib.request
+
+UA = {"User-Agent": "CameraAlerts/1.0 (personal use; github.com/aezedin/camera-alerts)"}
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
+BARNET_CSV = "https://open.barnet.gov.uk/download/2g112/wwt/MTC%20locations%20for%20website%20v12.06.csv"
+# West and north-west London, with room around the edges
+BBOX = (51.44, -0.46, 51.64, -0.08)
+
+
+def get(url, data=None, timeout=120):
+    req = urllib.request.Request(url, data=data, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def overpass(q, timeout=180):
+    for s in OVERPASS:
+        for attempt in range(3):
+            try:
+                body = urllib.parse.urlencode({"data": q}).encode()
+                return json.loads(get(s, body, timeout))["elements"]
+            except Exception as e:
+                print("overpass", s, "attempt", attempt, e, file=sys.stderr)
+                time.sleep(10 * (attempt + 1))
+    return None
+
+
+def nominatim(q):
+    url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(
+        {"format": "json", "limit": 1, "countrycodes": "gb", "q": q})
+    try:
+        r = json.loads(get(url, timeout=30))
+        time.sleep(1.1)
+        return (float(r[0]["lat"]), float(r[0]["lon"])) if r else None
+    except Exception as e:
+        print("nominatim", q, e, file=sys.stderr)
+        time.sleep(2)
+        return None
+
+
+def name_re(s):
+    s = re.escape(s.replace('"', ""))
+    return s.replace("'", "['’]?").replace("\\'", "['’]?")
+
+
+def junction(a, b, area):
+    q = f'[out:json][timeout:120];area["name"="{area}"]->.x;way(area.x)["name"~"^{name_re(a)}$",i]->.w1;' \
+        f'way(area.x)["name"~"^{name_re(b)}$",i]->.w2;node(w.w1)(w.w2);out 1;'
+    els = overpass(q)
+    time.sleep(2)
+    if els:
+        return els[0]["lat"], els[0]["lon"]
+    return None
+
+
+def borough(c):
+    a = c.get("area") or c["council"]
+    return re.sub(r"^(London Borough of|Royal Borough of|City of)\s+", "", a).replace("&", "and")
+
+
+def barnet_rows():
+    text = get(BARNET_CSV).decode("utf-8", "replace")
+    out, seen = [], set()
+    for row in list(csv.reader(io.StringIO(text)))[1:]:
+        if len(row) < 6 or not row[1].strip():
+            continue
+        c = re.sub(r"\s*\([^)]*\)", "", row[1])
+        c = re.sub(r"(?i)\b(junction with|j/w|jw|jct with|o/s|outside)\b", ",", c)
+        c = re.sub(r"(?i)\b[AB]\d{1,4}\b", "", c)
+        c = re.sub(r"(?i)\s+[NWSE]{1,2}\d{1,2}[A-Z]?\b", "", c)
+        parts = [p.strip().title() for p in re.split(r"[,/]", c) if p.strip()]
+        if not parts:
+            continue
+        a, b = parts[0], (parts[1] if len(parts) > 1 else "")
+        key = (a, b)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(dict(council="Barnet", a=a, b=b, type=f"{row[3].strip()}, {row[5].strip()}",
+                        area="London Borough of Barnet", place=b or None))
+    return out
+
+
+def cameras():
+    base = json.load(open("CameraAlerts/cameras.json"))
+    try:
+        base += barnet_rows()
+    except Exception as e:
+        print("barnet", e, file=sys.stderr)
+    done = 0
+    for c in base:
+        if c.get("lat") is not None:
+            continue
+        hit = None
+        if c.get("b") and c.get("area"):
+            hit = junction(c["a"], c["b"], c["area"])
+        if hit:
+            c["lat"], c["lon"], c["exact"] = hit[0], hit[1], True
+        else:
+            place = "" if c["council"] == "Barnet" else (c.get("place") or "")
+            p = nominatim(", ".join(x for x in [c["a"], place, borough(c), "London"] if x))
+            if p:
+                c["lat"], c["lon"], c["exact"] = p[0], p[1], False
+        done += 1
+        print(done, c["a"], c.get("b"), c.get("lat"), c.get("exact"), flush=True)
+    return base
+
+
+def rules():
+    s, w, n, e = BBOX
+    bb = f"({s},{w},{n},{e})"
+    q = f"""[out:json][timeout:600];
+(
+  way{bb}["highway"]["motor_vehicle"~"^(no|destination)$"];
+  way{bb}["highway"]["motorcar"="no"];
+  way{bb}["highway"]["motor_vehicle:conditional"];
+  way{bb}["highway"]["motorcar:conditional"];
+  way{bb}["highway"]["vehicle:conditional"];
+  way{bb}["highway"="busway"];
+  way{bb}["highway"]["access"="no"]["bus"~"^(yes|designated)$"];
+  way{bb}["highway"]["access"="no"]["psv"~"^(yes|designated)$"];
+);
+out tags geom;"""
+    els = overpass(q, timeout=700) or []
+    out = []
+    skip = {"footway", "cycleway", "path", "pedestrian", "steps", "bridleway", "service", "track"}
+    for el in els:
+        t = el.get("tags", {})
+        if t.get("highway") in skip or "geometry" not in el:
+            continue
+        cond = t.get("motor_vehicle:conditional") or t.get("motorcar:conditional") or t.get("vehicle:conditional")
+        hours = None
+        if cond:
+            m = re.match(r"\s*no\s*@\s*\((.*)\)\s*$", cond)
+            if m:
+                hours = m.group(1)
+            elif t.get("motor_vehicle") != "no" and t.get("motorcar") != "no":
+                continue
+        if t.get("highway") == "busway" or "bus" in t or "psv" in t:
+            what = "Bus gate, buses only"
+        elif hours:
+            what = "School street or timed closure"
+        elif t.get("motor_vehicle") == "destination":
+            what = "Access only road"
+        else:
+            what = "No motor vehicles"
+        pts = [[round(g["lat"], 5), round(g["lon"], 5)] for g in el["geometry"]]
+        out.append(dict(id=el["id"], name=t.get("name", "Unnamed road"), what=what, hours=hours, pts=pts))
+    return out
+
+
+if __name__ == "__main__":
+    r = rules()
+    print("rules:", len(r))
+    if r:
+        json.dump(r, open("data/rules.json", "w"), separators=(",", ":"))
+    c = cameras()
+    print("cameras:", len(c), "placed:", sum(1 for x in c if x.get("lat") is not None),
+          "exact:", sum(1 for x in c if x.get("exact")))
+    json.dump(c, open("data/cameras.json", "w"), indent=0)

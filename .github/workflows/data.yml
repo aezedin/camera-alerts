@@ -1,0 +1,30 @@
+name: Update camera and road-rule data
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # every Monday early morning
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "CameraAlerts/cameras.json", ".github/workflows/data.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Work out positions and road rules
+        run: python scripts/build_data.py
+      - name: Save results to the repo
+        run: |
+          git config user.name "camera-alerts-bot"
+          git config user.email "camera-alerts-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || (git commit -m "Update camera and road-rule data" && git push)

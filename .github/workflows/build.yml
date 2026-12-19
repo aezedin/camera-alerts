@@ -3,6 +3,7 @@ name: Build iPhone app
 on:
   push:
     branches: [main]
+    paths-ignore: ["data/**", "scripts/**", ".github/workflows/data.yml"]
   workflow_dispatch:
 
 jobs:
