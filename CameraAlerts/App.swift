@@ -36,7 +36,7 @@ struct ContentView: View {
 
                     HStack {
                         Button(e.running ? "Stop" : "Start driving") { e.toggle() }
-                            .buttonStyle(.borderedProminent).tint(.primary)
+                            .buttonStyle(.borderedProminent).tint(e.running ? .gray : .green)
                         Button("Camera here") { e.pinHere() }
                             .buttonStyle(.borderedProminent).tint(.red)
                     }
@@ -68,6 +68,7 @@ struct ContentView: View {
 
                 Section {
                     NavigationLink("Fix camera positions") { FixListView() }
+                    Button("Test alert: tap, then lock your phone") { e.testAlert() }
                 }
 
                 Section("Settings") {

@@ -30,7 +30,7 @@ struct Camera: Codable, Identifiable, Hashable {
 }
 
 @MainActor
-final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
+final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUserNotificationCenterDelegate {
     @Published var cameras: [Camera] = []
     @Published var pins: [Camera] = []
     @Published var running = false
@@ -64,6 +64,7 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         }
         if let off: [String] = load("off.json") { offCouncils = Set(off) }
         if let d: Double = load("dist.json") { warnDistance = d }
+        UNUserNotificationCenter.current().delegate = self
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
         Task { await placeCameras() }
     }
@@ -264,6 +265,20 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
     }
 
     var allCameras: [Camera] { pins + cameras }
+
+    // Show the banner even while this app is on screen
+    nonisolated func userNotificationCenter(_ c: UNUserNotificationCenter, willPresent n: UNNotification) async -> UNNotificationPresentationOptions {
+        [.banner, .sound, .list]
+    }
+
+    // Pretend warning 6 seconds from now, to check the watch buzzes
+    func testAlert() {
+        let n = UNMutableNotificationContent()
+        n.title = "Test: camera ahead"; n.body = "If you can read this on your watch, warnings will reach it."; n.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "test-\(Date().timeIntervalSince1970)", content: n,
+                                                                    trigger: UNTimeIntervalNotificationTrigger(timeInterval: 6, repeats: false)))
+        speak("Test alert in 6 seconds. Lock your phone now.")
+    }
 
     nonisolated func locationManager(_ m: CLLocationManager, didUpdateLocations locs: [CLLocation]) {
         guard let l = locs.last, l.horizontalAccuracy < 80 else { return }
