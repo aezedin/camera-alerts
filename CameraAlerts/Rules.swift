@@ -85,7 +85,8 @@ final class RulesFinder {
         var r = URLRequest(url: URL(string: "https://overpass-api.de/api/interpreter")!)
         r.httpMethod = "POST"
         r.httpBody = ("data=" + (q.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")).data(using: .utf8)
-        r.setValue("CameraAlerts/1.0 (personal use)", forHTTPHeaderField: "User-Agent")
+        r.setValue("CameraAlerts/1.0 (personal use; github.com/aezedin/camera-alerts)", forHTTPHeaderField: "User-Agent")
+        r.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
         r.timeoutInterval = 30
         guard let (d, _) = try? await URLSession.shared.data(for: r),
               let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],

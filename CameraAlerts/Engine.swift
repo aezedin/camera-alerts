@@ -2,6 +2,7 @@ import Foundation
 import CoreLocation
 import AVFoundation
 import UserNotifications
+import MapKit
 
 struct Camera: Codable, Identifiable, Hashable {
     var council: String
@@ -111,14 +112,16 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         if force { for i in cameras.indices { cameras[i].lat = nil; cameras[i].exact = nil } }
         // Anything not yet placed is tried again each time the app opens
         let todo = cameras.indices.filter { cameras[$0].lat == nil }
-        var n = 0
+        var n = 0, failed = 0
         for i in todo {
             n += 1
-            progress = "Finding camera positions: \(n) of \(todo.count)"
+            progress = "Finding camera positions: \(n) of \(todo.count)\(failed > 0 ? " (\(failed) not found yet)" : "")"
             let c = cameras[i]
             var hit: (Double, Double, Bool)? = nil
             if !c.b.isEmpty, let area = c.area { hit = await junction(c.a, c.b, area) }
             if hit == nil { hit = await road(c) }
+            if hit == nil { hit = await appleMaps(c) }
+            if hit == nil { failed += 1 }
             if let h = hit { cameras[i].lat = h.0; cameras[i].lon = h.1; cameras[i].exact = h.2 } else { cameras[i].exact = false }
             save(cameras, "cameras-placed.json")
             try? await Task.sleep(nanoseconds: 1_100_000_000)
@@ -127,12 +130,35 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         progress = "\(placed) cameras ready, plus \(pins.count) of your pins"
     }
 
+    // "London Borough of Hammersmith and Fulham" -> "Hammersmith and Fulham"
+    static func boroughName(_ c: Camera) -> String {
+        let a = c.area ?? c.council
+        return a.replacingOccurrences(of: #"^(London Borough of|Royal Borough of|City of)\s+"#, with: "", options: .regularExpression)
+            .replacingOccurrences(of: "&", with: "and")
+    }
+
+    // Backup: Apple Maps search, built into every iPhone
+    private func appleMaps(_ c: Camera) async -> (Double, Double, Bool)? {
+        let text = c.b.isEmpty ? "\(c.a), \(c.place ?? Engine.boroughName(c)), London"
+                               : "\(c.a) and \(c.b), \(Engine.boroughName(c)), London"
+        let req = MKLocalSearch.Request()
+        req.naturalLanguageQuery = text
+        req.region = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 51.51, longitude: -0.20), latitudinalMeters: 40000, longitudinalMeters: 40000)
+        guard let res = try? await MKLocalSearch(request: req).start(), let item = res.mapItems.first else { return nil }
+        let co = item.placemark.coordinate
+        // Ignore anything outside Greater London
+        guard co.latitude > 51.28, co.latitude < 51.70, co.longitude > -0.52, co.longitude < 0.34 else { return nil }
+        return (co.latitude, co.longitude, false)
+    }
+
     private func junction(_ a: String, _ b: String, _ area: String) async -> (Double, Double, Bool)? {
         let q = "[out:json][timeout:20];area[\"name\"=\"\(area)\"]->.a;way(area.a)[\"name\"=\"\(a)\"]->.w1;way(area.a)[\"name\"=\"\(b)\"]->.w2;node(w.w1)(w.w2);out 1;"
         var r = URLRequest(url: URL(string: "https://overpass-api.de/api/interpreter")!)
         r.httpMethod = "POST"
         r.httpBody = ("data=" + (q.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")).data(using: .utf8)
-        r.setValue("CameraAlerts/1.0 (personal use)", forHTTPHeaderField: "User-Agent")
+        r.setValue("CameraAlerts/1.0 (personal use; github.com/aezedin/camera-alerts)", forHTTPHeaderField: "User-Agent")
+        r.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        r.timeoutInterval = 25
         guard let (d, _) = try? await URLSession.shared.data(for: r),
               let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
               let e = (j["elements"] as? [[String: Any]])?.first,
@@ -141,14 +167,15 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
     }
 
     private func road(_ c: Camera) async -> (Double, Double, Bool)? {
-        let borough = c.council.hasPrefix("Ealing") ? "Ealing" : c.council.replacingOccurrences(of: "&", with: "and")
+        let borough = Engine.boroughName(c)
         // Barnet's second part is often a junction or area, which confuses the search: use the street only
         let place = c.council == "Barnet" ? "" : (c.place ?? "")
         let q = [c.a, place, borough, "London"].filter { !$0.isEmpty }.joined(separator: ", ")
         var comps = URLComponents(string: "https://nominatim.openstreetmap.org/search")!
         comps.queryItems = [.init(name: "format", value: "json"), .init(name: "limit", value: "1"), .init(name: "countrycodes", value: "gb"), .init(name: "q", value: q)]
         var r = URLRequest(url: comps.url!)
-        r.setValue("CameraAlerts/1.0 (personal use)", forHTTPHeaderField: "User-Agent")
+        r.setValue("CameraAlerts/1.0 (personal use; github.com/aezedin/camera-alerts)", forHTTPHeaderField: "User-Agent")
+        r.timeoutInterval = 20
         guard let (d, _) = try? await URLSession.shared.data(for: r),
               let arr = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]], let f = arr.first,
               let la = Double(f["lat"] as? String ?? ""), let lo = Double(f["lon"] as? String ?? "") else { return nil }
