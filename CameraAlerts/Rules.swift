@@ -51,7 +51,9 @@ struct RoadRule: Identifiable {
                 let t = span.split(separator: "-").map { $0.trimmingCharacters(in: .whitespaces) }
                 guard t.count == 2, let s = hm(t[0]), let e = hm(t[1]) else { continue }
                 anyRead = true
-                if dayOK && mins >= s && mins < e { return true }
+                // Times that run past midnight, like "16:00-10:00"
+                let inside = e > s ? (mins >= s && mins < e) : (mins >= s || mins < e)
+                if dayOK && inside { return true }
             }
         }
         return anyRead ? false : nil
