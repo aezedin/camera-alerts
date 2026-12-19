@@ -48,6 +48,11 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         lm.pausesLocationUpdatesAutomatically = false
         cameras = load("cameras-placed.json") ?? Bundle.main.url(forResource: "cameras", withExtension: "json").flatMap { try? JSONDecoder().decode([Camera].self, from: Data(contentsOf: $0)) } ?? []
         pins = load("pins.json") ?? []
+        // Version 2 reads Barnet's list better: drop the old Barnet rows so they're downloaded again
+        if (load("dataver.json") as Int?) ?? 1 < 2 {
+            cameras.removeAll { $0.council == "Barnet" }
+            save(cameras, "cameras-placed.json"); save(2, "dataver.json")
+        }
         if let off: [String] = load("off.json") { offCouncils = Set(off) }
         if let d: Double = load("dist.json") { warnDistance = d }
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
@@ -67,8 +72,13 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         for row in Engine.csvRows(text).dropFirst() where row.count >= 6 {
             let desc = row[1].trimmingCharacters(in: .whitespaces)
             if desc.isEmpty { continue }
-            let clean = desc.replacingOccurrences(of: #"\s*\([^)]*\)"#, with: "", options: .regularExpression)
-            let parts = clean.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces).capitalized }
+            // "A5 WEST HENDON BROADWAY, JUNCTION WITH STATION ROAD" -> "West Hendon Broadway" + "Station Road"
+            var clean = desc.replacingOccurrences(of: #"\s*\([^)]*\)"#, with: "", options: .regularExpression)
+            clean = clean.replacingOccurrences(of: #"(?i)\b(junction with|j/w|jw|jct with|o/s|outside)\b"#, with: ",", options: .regularExpression)
+            clean = clean.replacingOccurrences(of: #"(?i)\b[AB]\d{1,4}\b"#, with: "", options: .regularExpression)
+            clean = clean.replacingOccurrences(of: #"(?i)\s+[NWSE]{1,2}\d{1,2}[A-Z]?\b"#, with: "", options: .regularExpression)
+            let parts = clean.split(whereSeparator: { $0 == "," || $0 == "/" })
+                .map { $0.trimmingCharacters(in: .whitespaces).capitalized }.filter { !$0.isEmpty }
             let cam = Camera(council: "Barnet", a: parts.first ?? clean, b: parts.count > 1 ? parts[1] : "",
                              type: "\(row[3].trimmingCharacters(in: .whitespaces)), \(row[5].trimmingCharacters(in: .whitespaces))",
                              area: "London Borough of Barnet", place: parts.count > 1 ? parts[1] : nil)
@@ -99,7 +109,8 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
     func placeCameras(force: Bool = false) async {
         if !cameras.contains(where: { $0.council == "Barnet" }) { await loadBarnet() }
         if force { for i in cameras.indices { cameras[i].lat = nil; cameras[i].exact = nil } }
-        let todo = cameras.indices.filter { cameras[$0].lat == nil && cameras[$0].exact == nil }
+        // Anything not yet placed is tried again each time the app opens
+        let todo = cameras.indices.filter { cameras[$0].lat == nil }
         var n = 0
         for i in todo {
             n += 1
@@ -131,7 +142,9 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     private func road(_ c: Camera) async -> (Double, Double, Bool)? {
         let borough = c.council.hasPrefix("Ealing") ? "Ealing" : c.council.replacingOccurrences(of: "&", with: "and")
-        let q = [c.a, c.place ?? "", borough, "London"].filter { !$0.isEmpty }.joined(separator: ", ")
+        // Barnet's second part is often a junction or area, which confuses the search: use the street only
+        let place = c.council == "Barnet" ? "" : (c.place ?? "")
+        let q = [c.a, place, borough, "London"].filter { !$0.isEmpty }.joined(separator: ", ")
         var comps = URLComponents(string: "https://nominatim.openstreetmap.org/search")!
         comps.queryItems = [.init(name: "format", value: "json"), .init(name: "limit", value: "1"), .init(name: "countrycodes", value: "gb"), .init(name: "q", value: q)]
         var r = URLRequest(url: comps.url!)
