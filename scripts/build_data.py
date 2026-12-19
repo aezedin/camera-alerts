@@ -106,7 +106,7 @@ def cameras(deadline):
             print("time's up, saving progress", flush=True)
             break
         # Done already: has a position, and either exact or the corner search was already tried
-        if c.get("lat") is not None and (c.get("exact") or not c.get("b") or c.get("tried")):
+        if c.get("lat") is not None:
             continue
         if c.get("lat") is None:
             place = "" if c["council"] == "Barnet" else (c.get("place") or "")
@@ -114,7 +114,7 @@ def cameras(deadline):
             if p:
                 c["lat"], c["lon"], c["exact"] = p[0], p[1], False
         p = (c["lat"], c["lon"]) if c.get("lat") is not None else None
-        if c.get("b") and p and not c.get("exact"):
+        if False and c.get("b") and p and not c.get("exact"):
                 c["tried"] = True
                 hit = junction(c["a"], c["b"], p)
                 if hit:
@@ -191,12 +191,12 @@ if __name__ == "__main__":
         fresh = time.time() - float(open("data/rules_updated.txt").read().strip()) < 6 * 86400
     except Exception:
         fresh = False
-    if not fresh:
+    if not fresh and not os.environ.get("SKIP_RULES"):
         r = rules()
         print("rules:", len(r), flush=True)
         if r:
             json.dump(r, open("data/rules.json", "w"), separators=(",", ":"))
             open("data/rules_updated.txt", "w").write(str(time.time()))
-    c = cameras(deadline=start + 38 * 60)
+    c = cameras(deadline=start + 17 * 60)
     print("cameras:", len(c), "placed:", sum(1 for x in c if x.get("lat") is not None),
           "exact:", sum(1 for x in c if x.get("exact")), flush=True)

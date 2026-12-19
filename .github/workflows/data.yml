@@ -2,7 +2,7 @@ name: Update camera and road-rule data
 
 on:
   schedule:
-    - cron: "17 */4 * * *"   # every 4 hours: finishes the first full pass, then keeps data fresh
+    - cron: "17 3 * * 1"   # every Monday early morning
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,9 +20,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Work out positions and road rules
+      - name: Rough positions for any new cameras (street search)
         run: python scripts/build_data.py
-        timeout-minutes: 45
+        timeout-minutes: 20
+        env:
+          SKIP_RULES: "1"
+      - name: Download the London map file
+        run: |
+          pip install osmium
+          curl -sSfL -o london.osm.pbf https://download.geofabrik.de/europe/united-kingdom/england/greater-london-latest.osm.pbf
+          ls -lh london.osm.pbf
+      - name: Exact corners and road rules from the map file
+        run: python scripts/from_map_file.py london.osm.pbf
+        timeout-minutes: 20
       - name: Save results to the repo
         if: always()
         run: |
