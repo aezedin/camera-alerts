@@ -107,15 +107,20 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
     }
 
     // Find each camera's position once, from OpenStreetMap, then keep it on the phone
+    @Published var placing = false
+
     func placeCameras(force: Bool = false) async {
+        if placing { return }
+        placing = true; defer { placing = false }
         if !cameras.contains(where: { $0.council == "Barnet" }) { await loadBarnet() }
         if force { for i in cameras.indices { cameras[i].lat = nil; cameras[i].exact = nil } }
         // Anything not yet placed is tried again each time the app opens
-        let todo = cameras.indices.filter { cameras[$0].lat == nil }
+        // Also retry junctions that only have a rough position, to get the exact corner
+        let todo = cameras.indices.filter { cameras[$0].lat == nil || (cameras[$0].exact != true && !cameras[$0].b.isEmpty) }
         var n = 0, failed = 0
         for i in todo {
             n += 1
-            progress = "Finding camera positions: \(n) of \(todo.count)\(failed > 0 ? " (\(failed) not found yet)" : "")"
+            progress = "Finding camera positions: \(n) of \(todo.count)\(failed > 0 ? " (\(failed) not found yet)" : "")\(Overpass.lastError.isEmpty ? "" : "\n" + Overpass.lastError)"
             let c = cameras[i]
             var hit: (Double, Double, Bool)? = nil
             if !c.b.isEmpty, let area = c.area { hit = await junction(c.a, c.b, area) }
@@ -153,15 +158,7 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     private func junction(_ a: String, _ b: String, _ area: String) async -> (Double, Double, Bool)? {
         let q = "[out:json][timeout:20];area[\"name\"=\"\(area)\"]->.a;way(area.a)[\"name\"=\"\(a)\"]->.w1;way(area.a)[\"name\"=\"\(b)\"]->.w2;node(w.w1)(w.w2);out 1;"
-        var r = URLRequest(url: URL(string: "https://overpass-api.de/api/interpreter")!)
-        r.httpMethod = "POST"
-        r.httpBody = ("data=" + (q.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")).data(using: .utf8)
-        r.setValue("CameraAlerts/1.0 (personal use; github.com/aezedin/camera-alerts)", forHTTPHeaderField: "User-Agent")
-        r.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-        r.timeoutInterval = 25
-        guard let (d, _) = try? await URLSession.shared.data(for: r),
-              let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
-              let e = (j["elements"] as? [[String: Any]])?.first,
+        guard let e = await Overpass.query(q)?.first,
               let la = e["lat"] as? Double, let lo = e["lon"] as? Double else { return nil }
         return (la, lo, true)
     }

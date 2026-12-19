@@ -82,15 +82,7 @@ final class RulesFinder {
         );
         out tags geom;
         """
-        var r = URLRequest(url: URL(string: "https://overpass-api.de/api/interpreter")!)
-        r.httpMethod = "POST"
-        r.httpBody = ("data=" + (q.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")).data(using: .utf8)
-        r.setValue("CameraAlerts/1.0 (personal use; github.com/aezedin/camera-alerts)", forHTTPHeaderField: "User-Agent")
-        r.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-        r.timeoutInterval = 30
-        guard let (d, _) = try? await URLSession.shared.data(for: r),
-              let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
-              let els = j["elements"] as? [[String: Any]] else { return nil }
+        guard let els = await Overpass.query(q) else { return nil }
         return els.compactMap { e in
             guard let id = e["id"] as? Int, let tags = e["tags"] as? [String: String],
                   let geom = e["geometry"] as? [[String: Double]] else { return nil }

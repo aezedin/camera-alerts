@@ -81,6 +81,7 @@ struct ContentView: View {
                     }
                     Text(e.progress).font(.caption).foregroundStyle(.secondary)
                     Button("Re-find camera positions") { Task { await e.placeCameras(force: true) } }
+                        .disabled(e.placing)
                 }
 
                 Section("Your pinned spots") {
