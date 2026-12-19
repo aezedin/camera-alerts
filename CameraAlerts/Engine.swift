@@ -172,7 +172,7 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         comps.queryItems = [.init(name: "format", value: "json"), .init(name: "limit", value: "1"), .init(name: "countrycodes", value: "gb"), .init(name: "q", value: q)]
         var r = URLRequest(url: comps.url!)
         r.setValue("CameraAlerts/1.0 (personal use; github.com/aezedin/camera-alerts)", forHTTPHeaderField: "User-Agent")
-        r.timeoutInterval = 20
+        r.timeoutInterval = 8
         guard let (d, _) = try? await URLSession.shared.data(for: r),
               let arr = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]], let f = arr.first,
               let la = Double(f["lat"] as? String ?? ""), let lo = Double(f["lon"] as? String ?? "") else { return nil }
