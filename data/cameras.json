@@ -1,0 +1,2466 @@
+[
+{
+"council": "Your tickets",
+"a": "Star Road",
+"b": "London Road",
+"type": "School street, no motor vehicles, Mon to Fri 8:15 to 9:15 and 2:45 to 3:45",
+"area": "London Borough of Hounslow",
+"place": "Isleworth",
+"lat": 51.47233,
+"lon": -0.34776,
+"exact": true
+},
+{
+"council": "Your tickets",
+"a": "St John's Avenue",
+"b": "Ashdon Road",
+"type": "School street, no entry at school times",
+"area": "London Borough of Brent"
+},
+{
+"council": "Your tickets",
+"a": "St John's Avenue",
+"b": "Park Parade",
+"type": "School street, no entry at school times",
+"area": "London Borough of Brent"
+},
+{
+"council": "Your tickets",
+"a": "Park Parade",
+"b": "Rucklidge Avenue",
+"type": "Camera, don't turn",
+"area": "London Borough of Brent",
+"lat": 51.5365741,
+"lon": -0.2444463,
+"exact": true
+},
+{
+"council": "Your tickets",
+"a": "Ealing Town Hall",
+"b": "",
+"type": "Camera sign, watch turning right",
+"area": "London Borough of Ealing",
+"place": "Ealing",
+"lat": 51.513159,
+"lon": -0.3075859,
+"exact": false
+},
+{
+"council": "Your tickets",
+"a": "Maltings Place",
+"b": "",
+"type": "Camera street",
+"area": "London Borough of Hammersmith and Fulham",
+"place": "Fulham",
+"lat": 51.4745732,
+"lon": -0.1871805,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Amberley Road",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster",
+"lat": 51.5230083,
+"lon": -0.1924841,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Baker Street",
+"b": "York Street",
+"type": "52 vehicle ban",
+"area": "City of Westminster",
+"lat": 51.5225853,
+"lon": -0.1567431,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Bayswater Road",
+"b": "Brook Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5120155,
+"lon": -0.1722453,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "Bickenhall Street",
+"b": "Baker Street",
+"type": "51 no entry",
+"area": "City of Westminster",
+"lat": 51.5213292,
+"lon": -0.1582705,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Bishop's Bridge Road",
+"b": "Gloucester Terrace",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5177746,
+"lon": -0.1810843,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Bishop's Bridge Road",
+"b": "Westbourne Terrace",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5175555,
+"lon": -0.1820322,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "Brook Street",
+"b": "South Molton Street",
+"type": "51 no entry",
+"area": "City of Westminster",
+"lat": 51.513361,
+"lon": -0.1448087,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Buckingham Palace Road",
+"b": "Elizabeth Street",
+"type": "50 banned turn",
+"area": "City of Westminster",
+"lat": 51.497243,
+"lon": -0.1444449,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Cambridge Square",
+"b": "Southwick Street",
+"type": "32 restricted turn",
+"area": "City of Westminster",
+"lat": 51.516123,
+"lon": -0.1680114,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Charing Cross Road",
+"b": "Cranbourn Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5104811,
+"lon": -0.1283785,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Chelsea Bridge Road",
+"b": "Ebury Bridge Road",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.488337,
+"lon": -0.1537904,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Chepstow Road",
+"b": "Chepstow Place",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.518614,
+"lon": -0.1962005,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Conduit Street",
+"b": "Savile Row",
+"type": "32 restricted turn",
+"area": "City of Westminster",
+"lat": 51.5122748,
+"lon": -0.1418331,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "Craven Terrace",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster",
+"lat": 51.5127706,
+"lon": -0.178734,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Dean Street",
+"b": "Carlisle Street",
+"type": "53 pedestrian zone",
+"area": "City of Westminster",
+"lat": 51.5123792,
+"lon": -0.1316285,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Devonshire Place Mews",
+"b": "Marylebone High Street",
+"type": "50 banned turn",
+"area": "City of Westminster",
+"lat": 51.5224392,
+"lon": -0.1512494,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Droop Street",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster",
+"lat": 51.5273185,
+"lon": -0.2091203,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Eastbourne Terrace",
+"b": "Bishop's Bridge Road",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5161414,
+"lon": -0.1778569,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Enford Street",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster",
+"lat": 51.5209096,
+"lon": -0.1627819,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Fermoy Road",
+"b": "",
+"type": "52 vehicle ban",
+"area": "City of Westminster",
+"lat": 51.5242654,
+"lon": -0.2032323,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Fernhead Road",
+"b": "Saltram Crescent",
+"type": "51 no entry",
+"area": "City of Westminster",
+"lat": 51.5272735,
+"lon": -0.2013553,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Glentworth Street",
+"b": "Siddons Lane",
+"type": "51 no entry",
+"area": "City of Westminster",
+"lat": 51.5240364,
+"lon": -0.1595675,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "George Street",
+"b": "Gloucester Place",
+"type": "32 restricted turn",
+"area": "City of Westminster",
+"lat": 51.5166224,
+"lon": -0.160288,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Green Street",
+"b": "Park Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5128078,
+"lon": -0.1543485,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Harrow Road",
+"b": "Elgin Avenue",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5199922,
+"lon": -0.1904752,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Harrow Road",
+"b": "Sutherland Avenue",
+"type": "31 box / 52 vehicle ban",
+"area": "City of Westminster",
+"lat": 51.5229307,
+"lon": -0.194614,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "Hyde Park Street",
+"b": "Bayswater Road",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5124736,
+"lon": -0.1675695,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "John Islip Street",
+"b": "Ponsonby Place",
+"type": "50 banned turn",
+"area": "City of Westminster",
+"lat": 51.492212,
+"lon": -0.1281648,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "John Islip Street",
+"b": "Ponsonby Terrace",
+"type": "50 banned turn",
+"area": "City of Westminster",
+"lat": 51.492212,
+"lon": -0.1281648,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Langham Place",
+"b": "Mortimer Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5178659,
+"lon": -0.1432381,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Lower Belgrave Street",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster",
+"lat": 51.4966391,
+"lon": -0.1480622,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Marlborough Hill",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster",
+"lat": 51.5376362,
+"lon": -0.1776611,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Marlborough Place",
+"b": "Loudoun Road",
+"type": "51 no entry",
+"area": "City of Westminster",
+"lat": 51.535401,
+"lon": -0.1782524,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "Mill Street",
+"b": "Maddox Street",
+"type": "32 restricted turn",
+"area": "City of Westminster",
+"lat": 51.5127338,
+"lon": -0.1425571,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "Mortimer Street",
+"b": "Goodge Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5177205,
+"lon": -0.1409417,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Mortimer Street",
+"b": "Great Portland Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5177205,
+"lon": -0.1409417,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Motcomb Street",
+"b": "Kinnerton Street",
+"type": "53 pedestrian zone",
+"area": "City of Westminster",
+"lat": 51.4991417,
+"lon": -0.1570153,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "New Cavendish Street",
+"b": "Portland Place",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5198418,
+"lon": -0.1442954,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Northumberland Avenue",
+"b": "Whitehall Place",
+"type": "51 no entry",
+"area": "City of Westminster",
+"lat": 51.5070535,
+"lon": -0.1253842,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Park Street",
+"b": "North Row",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5131446,
+"lon": -0.1556904,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "Piccadilly",
+"b": "Dover Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5072747,
+"lon": -0.14161,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Piccadilly",
+"b": "Berkeley Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5072747,
+"lon": -0.14161,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Piccadilly",
+"b": "Bolton Street",
+"type": "31 box / 51 no entry",
+"area": "City of Westminster",
+"lat": 51.5072747,
+"lon": -0.14161,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Piccadilly",
+"b": "Brick Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5072747,
+"lon": -0.14161,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Piccadilly",
+"b": "Half Moon Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5072747,
+"lon": -0.14161,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Porchester Road",
+"b": "Porchester Square",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5172192,
+"lon": -0.1881908,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "Praed Street",
+"b": "Eastbourne Terrace",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5154795,
+"lon": -0.175365,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Rampayne Street",
+"b": "Tachbrook Street",
+"type": "51 no entry",
+"area": "City of Westminster",
+"lat": 51.4896856,
+"lon": -0.133399,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Rochester Row",
+"b": "Vincent Square",
+"type": "52 vehicle ban",
+"area": "City of Westminster",
+"lat": 51.4955556,
+"lon": -0.1356321,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Shaftesbury Avenue",
+"b": "Coventry Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5120759,
+"lon": -0.131796,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Shaftesbury Avenue",
+"b": "Denman Street",
+"type": "32 restricted turn",
+"area": "City of Westminster",
+"lat": 51.5120759,
+"lon": -0.131796,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Shaftesbury Avenue",
+"b": "Gerrard Place",
+"type": "50 banned turn",
+"area": "City of Westminster",
+"lat": 51.5120759,
+"lon": -0.131796,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Shaftesbury Avenue",
+"b": "Great Windmill Street",
+"type": "32 restricted turn",
+"area": "City of Westminster",
+"lat": 51.5120759,
+"lon": -0.131796,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Shaftesbury Avenue",
+"b": "Greek Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5120759,
+"lon": -0.131796,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Shirland Road",
+"b": "Ashmore Road",
+"type": "51 no entry",
+"area": "City of Westminster",
+"lat": 51.5247669,
+"lon": -0.1899314,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Shrewsbury Road",
+"b": "",
+"type": "53 school street",
+"area": "City of Westminster",
+"lat": 51.5182124,
+"lon": -0.197577,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Siddons Lane",
+"b": "Glentworth Street",
+"type": "51 no entry",
+"area": "City of Westminster",
+"lat": 51.5240364,
+"lon": -0.1595675,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "St Martin's Lane",
+"b": "St Martin's Place",
+"type": "50 banned turn",
+"area": "City of Westminster",
+"lat": 51.5101244,
+"lon": -0.1269178,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Strutton Ground",
+"b": "Victoria Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.4978381,
+"lon": -0.1339995,
+"exact": true
+},
+{
+"council": "Westminster",
+"a": "Strand",
+"b": "Villiers Street",
+"type": "31 box junction (Charing Cross station)",
+"area": "City of Westminster",
+"lat": 51.5082911,
+"lon": -0.1259168,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Tachbrook Street",
+"b": "Churton Street",
+"type": "53 pedestrian zone",
+"area": "City of Westminster",
+"lat": 51.4902396,
+"lon": -0.1365197,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Upper Montagu Street",
+"b": "Marylebone Road",
+"type": "52 vehicle ban",
+"area": "City of Westminster",
+"lat": 51.5210572,
+"lon": -0.1609101,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Victoria Square",
+"b": "Beeston Place",
+"type": "51 no entry",
+"area": "City of Westminster",
+"lat": 51.4977083,
+"lon": -0.1449346,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Victoria Street",
+"b": "Palace Street",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.4979805,
+"lon": -0.1335911,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Westbourne Street",
+"b": "Bayswater Road",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5125081,
+"lon": -0.1749031,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Westbourne Terrace",
+"b": "Chilworth Street",
+"type": "50 banned turn",
+"area": "City of Westminster",
+"lat": 51.5168254,
+"lon": -0.1809928,
+"exact": false
+},
+{
+"council": "Westminster",
+"a": "Westbourne Terrace",
+"b": "Craven Road",
+"type": "31 box junction",
+"area": "City of Westminster",
+"lat": 51.5168254,
+"lon": -0.1809928,
+"exact": false
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Settrington Road",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham",
+"lat": 51.4701997,
+"lon": -0.1929552,
+"exact": false
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Sandilands Road",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham",
+"lat": 51.4740026,
+"lon": -0.1909457,
+"exact": false
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Studdridge Street",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham",
+"lat": 51.4716091,
+"lon": -0.1957458,
+"exact": false
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Beltran Road",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham",
+"lat": 51.4711453,
+"lon": -0.1925519,
+"exact": false
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Ashcombe Street",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham",
+"lat": 51.4706343,
+"lon": -0.1921804,
+"exact": false
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Clancarty Road",
+"b": "",
+"type": "Clean Air Neighbourhood camera",
+"area": "London Borough of Hammersmith and Fulham",
+"lat": 51.471429,
+"lon": -0.1937708,
+"exact": false
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Harwood Terrace",
+"b": "",
+"type": "Low traffic camera",
+"area": "London Borough of Hammersmith and Fulham",
+"lat": 51.4763183,
+"lon": -0.1908607,
+"exact": false
+},
+{
+"council": "Hammersmith & Fulham",
+"a": "Rivercourt Road",
+"b": "",
+"type": "Camera trial",
+"area": "London Borough of Hammersmith and Fulham",
+"lat": 51.4908243,
+"lon": -0.2361949,
+"exact": false
+},
+{
+"council": "Kensington & Chelsea",
+"a": "Hans Road",
+"b": "",
+"type": "Moving traffic camera",
+"area": "Royal Borough of Kensington and Chelsea",
+"lat": 51.4986339,
+"lon": -0.1634423,
+"exact": false
+},
+{
+"council": "Brent",
+"a": "Harrow Road",
+"b": "Jesmond Avenue",
+"type": "Bus lane camera",
+"area": "London Borough of Brent",
+"lat": 51.5517642,
+"lon": -0.3107173,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Avenue Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5085216,
+"lon": -0.3755365,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Belvue Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt",
+"lat": 51.5462243,
+"lon": -0.36423,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Bideford Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Perivale",
+"lat": 51.5346855,
+"lon": -0.3200407,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Bilton Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Perivale",
+"lat": 51.5400336,
+"lon": -0.3153222,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Boston Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Hanwell",
+"lat": 51.5076797,
+"lon": -0.3376284,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Broadway",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "West Ealing",
+"lat": 51.510783,
+"lon": -0.3203513,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Cambridge Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5100838,
+"lon": -0.3753523,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Cherington Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Hanwell",
+"lat": 51.5098883,
+"lon": -0.3357418,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Church Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton",
+"lat": 51.5062702,
+"lon": -0.2706653,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Church Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt",
+"lat": 51.544497,
+"lon": -0.3716558,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Clifton Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford",
+"lat": 51.528495,
+"lon": -0.3517621,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Coronation Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Park Royal",
+"lat": 51.5292534,
+"lon": -0.2704027,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Currey Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Dabbs Hill Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt",
+"lat": 51.5509552,
+"lon": -0.3722569,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Eastcote Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt",
+"lat": 51.5489943,
+"lon": -0.3748386,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "First Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton",
+"lat": 51.5083642,
+"lon": -0.2470165,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Greenford Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5249221,
+"lon": -0.3413428,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Gunnersbury Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton",
+"lat": 51.5010978,
+"lon": -0.2848074,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Haven Green",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing",
+"lat": 51.5155942,
+"lon": -0.3031238,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Hawtrey Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt",
+"lat": 51.5388273,
+"lon": -0.3895532,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Herbert Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5109998,
+"lon": -0.3770801,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "High Street",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton",
+"lat": 51.5083593,
+"lon": -0.2768423,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "High Street",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.510696,
+"lon": -0.371215,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Horn Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton",
+"lat": 51.5143691,
+"lon": -0.2691462,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Lady Margaret Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5175965,
+"lon": -0.3753894,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Lancaster Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5151451,
+"lon": -0.383657,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Leaver Gardens",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford",
+"lat": 51.5344582,
+"lon": -0.3386841,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Longfield Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing",
+"lat": 51.5134517,
+"lon": -0.3082952,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Mandeville Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt",
+"lat": 51.5453673,
+"lon": -0.3718327,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Mattock Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing",
+"lat": 51.5097952,
+"lon": -0.3178596,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Oldfield Lane North",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford",
+"lat": 51.5402815,
+"lon": -0.3480647,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Olive Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing",
+"lat": 51.5001589,
+"lon": -0.3043199,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Oswald Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5096419,
+"lon": -0.3816915,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Otter Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford",
+"lat": 51.5266415,
+"lon": -0.3535638,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Petts Hill",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt",
+"lat": 51.555288,
+"lon": -0.36037,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Punjab Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5110897,
+"lon": -0.3777801,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Ruislip Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Greenford",
+"lat": 51.5327273,
+"lon": -0.3733949,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "South Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5083064,
+"lon": -0.3776182,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "St George's Avenue",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5121597,
+"lon": -0.3778371,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "St Joseph's Drive",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5098439,
+"lon": -0.3797294,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Pierrepoint Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton",
+"lat": 51.5140751,
+"lon": -0.2735487,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Pitshanger Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing",
+"lat": 51.5251303,
+"lon": -0.3183314,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Regina Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.4951543,
+"lon": -0.3870328,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Steyne Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton",
+"lat": 51.5085092,
+"lon": -0.2742638,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Tentelow Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5012849,
+"lon": -0.3608677,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Broadway",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing",
+"lat": 51.5124718,
+"lon": -0.3852264,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Broadway",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5128079,
+"lon": -0.3876375,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Crescent",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall"
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Green",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing",
+"lat": 51.5049739,
+"lon": -0.3793688,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Mall",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Ealing",
+"lat": 51.5140771,
+"lon": -0.3005162,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "The Vale",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton",
+"lat": 51.5066778,
+"lon": -0.249415,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Victoria Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Acton",
+"lat": 51.5251889,
+"lon": -0.256111,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Wadsworth Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Perivale",
+"lat": 51.5360704,
+"lon": -0.3138389,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Walmgate Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Perivale",
+"lat": 51.5392208,
+"lon": -0.3169208,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "West End Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5101302,
+"lon": -0.3847617,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Western Road",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Park Royal",
+"lat": 51.5272814,
+"lon": -0.2699786,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Wharncliffe Drive",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Southall",
+"lat": 51.5093673,
+"lon": -0.3469206,
+"exact": false
+},
+{
+"council": "Ealing (2014 list)",
+"a": "Yeading Lane",
+"b": "",
+"type": "Camera on this road (older list)",
+"area": "London Borough of Ealing",
+"place": "Northolt"
+},
+{
+"council": "Barnet",
+"a": "Hale Drive",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 5pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Station Road",
+"b": "Edgware",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Edgware"
+},
+{
+"council": "Barnet",
+"a": "The Fairway",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 5pm & Sat 8am to 1pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Great Strand",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "West Hendon Broadway",
+"b": "Station Road",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Station Road"
+},
+{
+"council": "Barnet",
+"a": "West Hendon Broadway",
+"b": "Cool Oak Lane",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Cool Oak Lane"
+},
+{
+"council": "Barnet",
+"a": "Cricklewood Broadway",
+"b": "Kara Way",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Kara Way"
+},
+{
+"council": "Barnet",
+"a": "Cricklewood Lane",
+"b": "Superstore Access Road",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Superstore Access Road"
+},
+{
+"council": "Barnet",
+"a": "Superstore Access Into Cricklewood Lane",
+"b": "",
+"type": "Failing to drive in the direction shown by the arrow on a blue sign, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Cricklewood Lane Into Oak Grove",
+"b": "",
+"type": "Failing to comply with a no entry restriction, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Finchley Road Into Rodborough Road",
+"b": "",
+"type": "Performing a prohibited turn: no right turn, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Rodborough Road Into Finchley Road",
+"b": "",
+"type": "Failing to proceed in the direction shown by the arrow on a blue sign: turning in the wrong direction, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Wessex Gardens",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 12pm to 1:30pm & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Hill Top",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Tilling Rd Junction Brentfield Gardens",
+"b": "",
+"type": "Performing a prohibited turn: no left turn, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Montagu Road",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 7pm & Sat 8am to 2pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "St Davids Place",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Prothero Gardens",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 5pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "St Josephs Grove",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8:30am to 4:30pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "East End Road",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Ballards Lane",
+"b": "Nether St And Chaville Way",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Nether St And Chaville Way"
+},
+{
+"council": "Barnet",
+"a": "The Grove Into Ballards Lane",
+"b": "",
+"type": "Performing a prohibited turn: no right turn, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Squires Lane",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Abingdon Road",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 6pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "The Avenue",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 5pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Bellevue Road",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 6pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Crossway",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Bow Lane",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Southover",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Ravensdale Avenue Into Supermarket Entrance",
+"b": "",
+"type": "Performing a prohibited turn: no left turn, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Ravensdale Avenue From Supermarket Entrance",
+"b": "",
+"type": "Performing a prohibited turn: no right turn, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Sweets Way",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 5pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Oakleigh Park South Into Oakleigh Road North",
+"b": "",
+"type": "Performing a prohibited turn: no left turn, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Myddelton Park Into Oakleigh Road North",
+"b": "",
+"type": "Performing a prohibited turn: no right turn, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Cecil Road",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Chestnut Grove",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 12pm to 1:30pm & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Margaret Road",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Vale Drive",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Richmond Road",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Whitings Road",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 6:30pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Cricklewood Broadway",
+"b": "Depot Approach",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Depot Approach"
+},
+{
+"council": "Barnet",
+"a": "Station Road",
+"b": "Broadwalk Approach Road",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Broadwalk Approach Road"
+},
+{
+"council": "Barnet",
+"a": "Finchley Road",
+"b": "Temple Fortune Lane",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Temple Fortune Lane"
+},
+{
+"council": "Barnet",
+"a": "Finchley Road",
+"b": "Bridge Lane",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Bridge Lane"
+},
+{
+"council": "Barnet",
+"a": "Finchley Road At Golders Green Bus Station Entrance",
+"b": "",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Finchley Road",
+"b": "Golders Green Road",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Golders Green Road"
+},
+{
+"council": "Barnet",
+"a": "Willifield Way",
+"b": "",
+"type": "Stopped in a restricted area outside a school, a hospital or a fire, police or ambulance station when prohibited, Mon-Fri 8am to 9:30am & 2:45pm to 4:15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "The Hyde",
+"b": "Kingsbury Rd  & Rookery Way",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Kingsbury Rd  & Rookery Way"
+},
+{
+"council": "Barnet",
+"a": "Temple Gardens",
+"b": "St Georges Road",
+"type": "Failing to comply with a no entry restriction, At all times",
+"area": "London Borough of Barnet",
+"place": "St Georges Road"
+},
+{
+"council": "Barnet",
+"a": "Fairlawn Avenue From High Road",
+"b": "",
+"type": "Failing to comply with a no entry restriction, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "High Road",
+"b": "Between Tube Station And East End Road",
+"type": "Being in a bus lane, At all times",
+"area": "London Borough of Barnet",
+"place": "Between Tube Station And East End Road"
+},
+{
+"council": "Barnet",
+"a": "Netherlands Rd",
+"b": "",
+"type": "Failing to comply with a no entry restriction, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "High Street",
+"b": "St Albans Road",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "St Albans Road"
+},
+{
+"council": "Barnet",
+"a": "Torrington Park",
+"b": "",
+"type": "Failing to comply with a no entry restriction, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "High Road",
+"b": "Ravensdale Avenue",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Ravensdale Avenue"
+},
+{
+"council": "Barnet",
+"a": "Brunswick Avenue",
+"b": "",
+"type": "Failing to comply with a prohibition on certain types of vehicle: goods vehicles exceeding max gross weight indicated, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Brunswick Grove",
+"b": "",
+"type": "Failing to comply with a prohibition on certain types of vehicle: goods vehicles exceeding max gross weight indicated, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "The Vale Westbound Hendon Way To Claremont Rd",
+"b": "",
+"type": "Failing to comply with a prohibition on certain types of vehicle: goods vehicles exceeding max gross weight indicated, Saturday and Sunday",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Cotswold Gardens",
+"b": "Purbeck Drive",
+"type": "Failing to comply with a no entry restriction, At all times",
+"area": "London Borough of Barnet",
+"place": "Purbeck Drive"
+},
+{
+"council": "Barnet",
+"a": "Silkstream Road Into Barnfield Road",
+"b": "",
+"type": "Failing to comply with a no entry restriction, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Silkstream Road",
+"b": "Barnfield Rd",
+"type": "Failing to comply with a no entry restriction, At all times",
+"area": "London Borough of Barnet",
+"place": "Barnfield Rd"
+},
+{
+"council": "Barnet",
+"a": "Barnfield Road",
+"b": "Market Lane",
+"type": "Failing to comply with a no entry restriction, At all times",
+"area": "London Borough of Barnet",
+"place": "Market Lane"
+},
+{
+"council": "Barnet",
+"a": "Finchley Road Into Pattison Road",
+"b": "",
+"type": "Performing a prohibited turn: no right turn, Mon-Fri 6am to 10.30am & 3pm to 8.30pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Finchley Road Into Briardale Gardens",
+"b": "",
+"type": "Performing a prohibited turn: no right turn, Mon-Fri 6am to 10.30am & 3pm to 8.30pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "The Vale Eastbound Claremont Rd To Hendon Way",
+"b": "",
+"type": "Failing to comply with a prohibition on certain types of vehicle: goods vehicles exceeding max gross weight indicated, Saturday and Sunday",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Regents Park Road",
+"b": "Junction Tillingbourne Gdns",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Junction Tillingbourne Gdns"
+},
+{
+"council": "Barnet",
+"a": "Colney Hatch Lane",
+"b": "Ambulance Station Entrance",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Ambulance Station Entrance"
+},
+{
+"council": "Barnet",
+"a": "Childs Way - School Streets",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Mon-Fri 8.30am to 9.30am 2.45pm to 3.45pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Westmere Drive",
+"b": "Eastbound",
+"type": "Failing to comply with a no entry restriction, At all times",
+"area": "London Borough of Barnet",
+"place": "Eastbound"
+},
+{
+"council": "Barnet",
+"a": "The Fairway",
+"b": "From Ellesmere Avenue",
+"type": "Failing to comply with a no entry restriction, At all times",
+"area": "London Borough of Barnet",
+"place": "From Ellesmere Avenue"
+},
+{
+"council": "Barnet",
+"a": "High Street",
+"b": "Wood Street",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Wood Street"
+},
+{
+"council": "Barnet",
+"a": "The Hyde",
+"b": "West Hendon Broadway",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": "West Hendon Broadway"
+},
+{
+"council": "Barnet",
+"a": "Edgware Road",
+"b": "Cricklewood Broadway",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": "Cricklewood Broadway"
+},
+{
+"council": "Barnet",
+"a": "Cricklewood Broadway Junct. With Kara Way",
+"b": "",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "The Hyde",
+"b": "20M North Of",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": "20M North Of"
+},
+{
+"council": "Barnet",
+"a": "Burnt Oak Broadway",
+"b": "S",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": "S"
+},
+{
+"council": "Barnet",
+"a": "The Hyde",
+"b": "Rushgrove Avenue",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": "Rushgrove Avenue"
+},
+{
+"council": "Barnet",
+"a": "Cricklewood Broadway",
+"b": "Junc",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": "Junc"
+},
+{
+"council": "Barnet",
+"a": "The Hyde Between The Greenway& Annesley Av",
+"b": "",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Cricklewood Broadway",
+"b": "Cricklewood Lane",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Cricklewood Lane"
+},
+{
+"council": "Barnet",
+"a": "Burnt Oak Broadway",
+"b": "Btw Garratt Road",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": "Btw Garratt Road"
+},
+{
+"council": "Barnet",
+"a": "Fortis Green Into High Road",
+"b": "",
+"type": "Performing a prohibited turn: no right turn, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "High Road Into East End Road",
+"b": "",
+"type": "Performing a prohibited turn: no right turn, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "High Road Jct Friern Barnet Lane",
+"b": "",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Colindeep Lane Into Clovelly Avenue",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday\n8.15am to 9.15am\n2.45pm to 3.30pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "New Way Road Into Poolsford Road",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday\n8.15am to 9.15am\n2.45pm to 3.30pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "New Way Road Into Woodfield Avenue",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday\n8.15am to 9.15am\n2.45pm to 3.30pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Cricklewood Lane Into Thorverton Road",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday\n8.30am to 9.15am\n2.30pm to 3.30pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Somerton Road Into Thorverton Road",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday\n8.30am to 9.15am\n2.30pm to 3.30pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Oakleigh Road South Into Carlisle Place",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday\n8.30am to 9.30am\n3.00pm to 4.00pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Friern Barnet Road Into The Avenue",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday\n8.30am to 9.30am\n3.00pm to 4.00pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Crescent Way Into Crossway",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday\n8.30am to 9.15am\n3.00pm to 4.00pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Ingleway Into Schoolway",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday\n8.30am to 9.15am\n3.00pm to 4.00pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Woodhouse Road Into Hilton Avenue",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday\n8.00am to 9.00am\n3.00pm to 4.15pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Barnfield Rd",
+"b": "Between Watling Av &  Burnt Oak Broadway",
+"type": "Failing to comply with a one-way \nrestriction, At all times",
+"area": "London Borough of Barnet",
+"place": "Between Watling Av &  Burnt Oak Broadway"
+},
+{
+"council": "Barnet",
+"a": "Nether Street Jct Alexandra Grove - Southbound",
+"b": "",
+"type": "Failing to comply with a sign indicating that vehicular traffic must pass to the specified side of the sign, must pass to the left, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Nether Street Jct Argyle Road - Northbound",
+"b": "",
+"type": "Failing to comply with a sign indicating that vehicular traffic must pass to the specified side of the sign, must pass to the left, At all times",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "From Dryfield Road Into The Meads Ha8",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 14:45 - 15:45",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "The Meads! West Of Gold Hill Ha8",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 14:45 - 15:45",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Everglade Strand",
+"b": "Eastbound",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 14:45 - 15:45",
+"area": "London Borough of Barnet",
+"place": "Eastbound"
+},
+{
+"council": "Barnet",
+"a": "Great Strand North Of Lower Strand",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 14:45 - 15:45",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Crescent Road",
+"b": "North Of The Crescent",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:00 - 09:00 and 14:45-15:45",
+"area": "London Borough of Barnet",
+"place": "North Of The Crescent"
+},
+{
+"council": "Barnet",
+"a": "Bethune Avenue",
+"b": "South Of The Ridgeway",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:00 - 09:00 and 14:45-15:45",
+"area": "London Borough of Barnet",
+"place": "South Of The Ridgeway"
+},
+{
+"council": "Barnet",
+"a": "Friern Barnet Lane Into Hemington Avenue",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:00 - 09:00 and 14:45-15:45",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Bellevue Road",
+"b": "North Of Holly Park Road",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:30 - 09:15 and 15:00 - 15:45",
+"area": "London Borough of Barnet",
+"place": "North Of Holly Park Road"
+},
+{
+"council": "Barnet",
+"a": "The Crescent Into Bellevue Road",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:30 - 09:15 and 15:00 - 15:45",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Cricklewood Lane Into Dersingham Road",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 15:00 - 16:00",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Gillingham Road Into Caddington Road",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 15:00 - 16:00",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Dersingham Road",
+"b": "South Of Somerton Road",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 15:00 - 16:00",
+"area": "London Borough of Barnet",
+"place": "South Of Somerton Road"
+},
+{
+"council": "Barnet",
+"a": "Essex Park",
+"b": "North Of Wentworth Avenue",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 15:00 - 16:00",
+"area": "London Borough of Barnet",
+"place": "North Of Wentworth Avenue"
+},
+{
+"council": "Barnet",
+"a": "Nether Street Into Essex Park",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 15:00 - 16:00",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Nether Street Into Moss Hall Grove",
+"b": "",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 15:00 - 16:00",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Moss Hall Grove",
+"b": "West Of Thyra Grove",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:15 - 09:15 and 15:00 - 16:00",
+"area": "London Borough of Barnet",
+"place": "West Of Thyra Grove"
+},
+{
+"council": "Barnet",
+"a": "High Street",
+"b": "Southeast Bound",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": "Southeast Bound"
+},
+{
+"council": "Barnet",
+"a": "High Street",
+"b": "Northwest Bound",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": "Northwest Bound"
+},
+{
+"council": "Barnet",
+"a": "Ballards Lane",
+"b": "Northeast Bound",
+"type": "Being in a bus lane, Mon-Sat 7am-10am",
+"area": "London Borough of Barnet",
+"place": "Northeast Bound"
+},
+{
+"council": "Barnet",
+"a": "Ballards Lane",
+"b": "Southwest Bound",
+"type": "Being in a bus lane, Mon-Sat  4pm-7pm",
+"area": "London Borough of Barnet",
+"place": "Southwest Bound"
+},
+{
+"council": "Barnet",
+"a": "Chase Side Into Exeter Road",
+"b": "",
+"type": "Performing a prohibited turn (no right turn), Monday to Sunday, 7am -10am and 3pm - 6pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "Brookside South Into Exeter Road",
+"b": "",
+"type": "Performing a prohibited turn (no right turn), Monday to Sunday, 7am -10am and 3pm - 6pm",
+"area": "London Borough of Barnet",
+"place": null
+},
+{
+"council": "Barnet",
+"a": "West Hendon Broadway",
+"b": "Herbert Road",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Herbert Road"
+},
+{
+"council": "Barnet",
+"a": "West Hendon Broadway",
+"b": "Ravenstone Road",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Ravenstone Road"
+},
+{
+"council": "Barnet",
+"a": "West Hendon Broadway",
+"b": "Garrick Road",
+"type": "Entering and stopping in a box junction when prohibited, At all times",
+"area": "London Borough of Barnet",
+"place": "Garrick Road"
+},
+{
+"council": "Barnet",
+"a": "West Hendon Broadway",
+"b": "South Of",
+"type": "Being in a bus lane, Mon-Sat 7am-10am and 4pm-7pm",
+"area": "London Borough of Barnet",
+"place": "South Of"
+},
+{
+"council": "Barnet",
+"a": "Queens Avenue",
+"b": "Opposite Loring Road",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:30 - 09:15 and 15:00 - 15:45",
+"area": "London Borough of Barnet",
+"place": "Opposite Loring Road"
+},
+{
+"council": "Barnet",
+"a": "Queens Avenue",
+"b": "Opposite Pollard Road",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:30 - 09:15 and 15:00 - 15:45",
+"area": "London Borough of Barnet",
+"place": "Opposite Pollard Road"
+},
+{
+"council": "Barnet",
+"a": "Sweets Way",
+"b": "East Of Lovegrove Way",
+"type": "Failing to comply with a restriction on vehicles entering a pedestrian zone, Monday to Friday 08:30 - 09:15 and 15:00 - 15:45",
+"area": "London Borough of Barnet",
+"place": "East Of Lovegrove Way"
+}
+]
