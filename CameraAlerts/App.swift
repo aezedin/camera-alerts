@@ -72,7 +72,7 @@ struct ContentView: View {
 
                 Section("Settings") {
                     Picker("Warn me at", selection: $e.warnDistance) {
-                        Text("150 m").tag(150.0); Text("250 m").tag(250.0); Text("400 m").tag(400.0)
+                        Text("50 m").tag(50.0); Text("100 m").tag(100.0); Text("150 m").tag(150.0); Text("250 m").tag(250.0); Text("400 m").tag(400.0)
                     }
                     .onChange(of: e.warnDistance) { _ in e.saveSettings() }
                     ForEach(councils, id: \.self) { c in

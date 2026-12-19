@@ -306,7 +306,7 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
     // Warn when you're about to enter a road with a live restriction (100 m)
     private func checkRules(_ l: CLLocation) {
         Task { await finder.refreshIfNeeded(l) }
-        let near = finder.rules.map { ($0, $0.distance(from: l)) }.filter { $0.1 < 100 }.sorted { $0.1 < $1.1 }
+        let near = finder.rules.map { ($0, $0.distance(from: l)) }.filter { $0.1 < min(100, warnDistance) }.sorted { $0.1 < $1.1 }
         guard let (r, m) = near.first else { ruleText = ""; return }
         let on = r.activeNow()
         if on == false && r.loading == nil { ruleText = "\(r.name): \(r.what), not active now"; return }
