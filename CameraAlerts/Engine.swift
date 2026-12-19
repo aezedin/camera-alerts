@@ -274,7 +274,7 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
     // Three alerts 2 seconds apart, so the watch buzzes three times and can't be mistaken for a message
     func buzz(_ n: UNMutableNotificationContent, id: String) {
         let c = UNUserNotificationCenter.current()
-        for (i, delay) in [0.0, 2.0, 4.0].enumerated() {
+        for (i, delay) in [0.0].enumerated() {
             let trigger = delay == 0 ? nil : UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)
             c.add(UNNotificationRequest(identifier: "\(id)-\(Date().timeIntervalSince1970)-\(i)", content: n, trigger: trigger))
         }

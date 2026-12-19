@@ -68,7 +68,6 @@ struct ContentView: View {
 
                 Section {
                     NavigationLink("Fix camera positions") { FixListView() }
-                    Button("Test alert: tap, then lock your phone") { e.testAlert() }
                 }
 
                 Section("Settings") {
