@@ -4,7 +4,7 @@ import json, math, re, sys
 import osmium
 
 BBOX = (51.40, -0.52, 51.70, 0.00)   # west, north-west and central London, with room to spare
-SKIP = {"footway", "cycleway", "path", "pedestrian", "steps", "bridleway", "track"}
+SKIP = {"footway", "cycleway", "path", "steps", "bridleway", "track"}
 
 
 def norm(s):
@@ -19,10 +19,25 @@ def dist(a, b):
     return math.hypot((a[0] - b[0]) * 111320, (a[1] - b[1]) * 111320 * math.cos(la))
 
 
+def loading_of(t):
+    """Times when deliveries/loading are allowed, from tags like motor_vehicle:conditional=delivery @ (...)."""
+    for k in ("motor_vehicle:conditional", "vehicle:conditional", "motorcar:conditional", "goods:conditional"):
+        mm = re.search(r"(delivery|destination|yes)\s*@\s*\(([^)]*)\)", t.get(k, ""))
+        if mm:
+            return mm.group(2)
+    return None
+
+
 def rule_of(t):
     hw = t.get("highway")
     if not hw or hw in SKIP:
         return None
+    if hw == "pedestrian":
+        # Only pedestrian streets that vehicles can sometimes drive into (loading etc.)
+        vt = [t.get(k) for k in ("motor_vehicle", "vehicle", "motorcar", "access")]
+        if not any(t.get(k) for k in t if "conditional" in k) and not any(v in ("delivery", "destination", "permissive", "yes") for v in vt):
+            return None
+        return "Pedestrian zone", None
     mv, mc = t.get("motor_vehicle"), t.get("motorcar")
     cond = t.get("motor_vehicle:conditional") or t.get("motorcar:conditional") or t.get("vehicle:conditional")
     bus = t.get("bus") in ("yes", "designated") or t.get("psv") in ("yes", "designated")
@@ -73,7 +88,7 @@ class Handler(osmium.SimpleHandler):
             s, w_, n_, e = BBOX
             if any(s < p[0] < n_ and w_ < p[1] < e for p in pts):
                 self.rules.append(dict(id=w.id, name=name or "Unnamed road", what=r[0], hours=r[1],
-                                       pts=[list(p) for p in pts]))
+                                       loading=loading_of(t), pts=[list(p) for p in pts]))
 
 
 def main(pbf):

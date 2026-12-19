@@ -9,6 +9,7 @@ struct RoadRule: Identifiable {
     let what: String          // e.g. "School street"
     let hours: String?        // e.g. "Mo-Fr 08:15-09:15,14:45-15:45"
     let points: [CLLocation]
+    var loading: String? = nil   // times when loading/deliveries are allowed
 
     func distance(from l: CLLocation) -> Double { points.map { $0.distance(from: l) }.min() ?? .infinity }
 
@@ -29,6 +30,16 @@ struct RoadRule: Identifiable {
             let p = part.trimmingCharacters(in: .whitespaces)
             var dayOK = true
             var times = p
+            // A day or day range on its own ("Su", "Sa-Su") means all day
+            if p.range(of: #"^[A-Z][a-z](-[A-Z][a-z])?$"#, options: .regularExpression) != nil {
+                let d = p.split(separator: "-").map(String.init)
+                if let a = days.firstIndex(of: d[0]) {
+                    let b = d.count > 1 ? (days.firstIndex(of: d[1]) ?? a) : a
+                    anyRead = true
+                    if a <= b ? (a...b).contains(today) : (today >= a || today <= b) { return true }
+                }
+                continue
+            }
             if let r = p.range(of: #"^([A-Z][a-z])(-([A-Z][a-z]))?\s+"#, options: .regularExpression) {
                 let d = String(p[r]).trimmingCharacters(in: .whitespaces).split(separator: "-").map(String.init)
                 guard let a = days.firstIndex(of: d[0]) else { continue }
@@ -61,7 +72,7 @@ final class RulesFinder {
     private var offline: [RoadRule] = []
     private var offlineTried = false
 
-    struct Stored: Codable { let id: Int; let name: String; let what: String; let hours: String?; let pts: [[Double]] }
+    struct Stored: Codable { let id: Int; let name: String; let what: String; let hours: String?; let pts: [[Double]]; let loading: String? }
 
     // West London road rules worked out weekly on GitHub; saved on the phone so they work without signal
     private func loadOffline() async {
@@ -74,7 +85,8 @@ final class RulesFinder {
         }
         guard let d = try? Data(contentsOf: file), let s = try? JSONDecoder().decode([Stored].self, from: d) else { return }
         offline = s.map { RoadRule(id: $0.id, name: $0.name, what: $0.what, hours: $0.hours,
-                                   points: $0.pts.compactMap { $0.count == 2 ? CLLocation(latitude: $0[0], longitude: $0[1]) : nil }) }
+                                   points: $0.pts.compactMap { $0.count == 2 ? CLLocation(latitude: $0[0], longitude: $0[1]) : nil },
+                                   loading: $0.loading) }
         if rules.isEmpty { rules = offline }
     }
 

@@ -471,8 +471,10 @@
 "council": "Westminster",
 "a": "Tachbrook Street",
 "b": "Churton Street",
-"type": "53 pedestrian zone",
-"area": "City of Westminster"
+"type": "53 pedestrian zone, loading only outside 10am to 4pm",
+"area": "City of Westminster",
+"banned": "Mo-Sa 10:00-16:00",
+"loading": "Mo-Sa 00:00-10:00,16:00-24:00; Su 00:00-24:00"
 },
 {
 "council": "Westminster",

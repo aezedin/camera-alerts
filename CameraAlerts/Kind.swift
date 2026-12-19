@@ -11,7 +11,10 @@ struct Kind {
     static func of(text raw: String) -> Kind {
         let t = raw.lowercased()
         func has(_ s: String...) -> Bool { s.contains { t.contains($0) } }
-        if has("school street", " 53", "^53", "pedestrian zone", "53j") || t.hasPrefix("53") {
+        if has("pedestrian zone") {
+            return Kind(label: "Pedestrian zone", icon: "figure.walk", color: .orange)
+        }
+        if has("school street", " 53", "53j") || t.hasPrefix("53") {
             return Kind(label: "School street / pedestrian zone", icon: "figure.and.child.holdinghands", color: .orange)
         }
         if has("box junction", "31j") || t.hasPrefix("31") {

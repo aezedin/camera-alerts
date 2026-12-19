@@ -16,6 +16,13 @@ struct Camera: Codable, Identifiable, Hashable {
     var exact: Bool?
     var pinned: Bool?
     var handFixed: Bool?
+    var banned: String?    // times when no vehicles at all, not even loading
+    var loading: String?   // times when only loading is allowed
+    var nowNote: String {
+        if let b = banned, RoadRule.isActive(b, Date()) == true { return "No vehicles now, even loading." }
+        if let l = loading, RoadRule.isActive(l, Date()) == true { return "Loading only now." }
+        return ""
+    }
     var id: String { "\(council)|\(a)|\(b)|\(lat ?? 0)" }
     var name: String { b.isEmpty ? a : "\(a) / \(b)" }
     var spokenType: String { type.replacingOccurrences(of: #"^[\d /]+"#, with: "", options: .regularExpression) }
@@ -120,6 +127,7 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         for r in remote {
             let k = Engine.key(r)
             if var local = byKey[k] {
+                local.type = r.type; local.banned = r.banned; local.loading = r.loading
                 if local.handFixed != true, r.lat != nil, (r.exact == true || local.lat == nil) {
                     local.lat = r.lat; local.lon = r.lon; local.exact = r.exact
                 }
@@ -271,14 +279,16 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         let near = finder.rules.map { ($0, $0.distance(from: l)) }.filter { $0.1 < 100 }.sorted { $0.1 < $1.1 }
         guard let (r, m) = near.first else { ruleText = ""; return }
         let on = r.activeNow()
-        if on == false { ruleText = "\(r.name): \(r.what), not active now"; return }
-        ruleText = "\(r.name): \(r.what)\(r.hours.map { " (\($0))" } ?? "")"
+        if on == false && r.loading == nil { ruleText = "\(r.name): \(r.what), not active now"; return }
+        var note = ""
+        if let l = r.loading { note = RoadRule.isActive(l, Date()) == true ? " Loading only now." : " No vehicles now, even loading." }
+        ruleText = "\(r.name): \(r.what)\(r.hours.map { " (\($0))" } ?? "")\(note)"
         let key = "rule\(r.id)"
         if let t = lastSaid[key], Date().timeIntervalSince(t) < 600 { return }
         lastSaid[key] = Date()
-        speak("Restricted road ahead. \(r.name). \(r.what). Don't turn in.")
+        speak("Restricted road ahead. \(r.name). \(r.what).\(note.isEmpty ? " Don't turn in." : note)")
         let n = UNMutableNotificationContent()
-        n.title = "Restricted road ahead"; n.body = "\(r.name), \(Int(m)) m. \(r.what)"; n.sound = .default
+        n.title = "Restricted road ahead"; n.body = "\(r.name), \(Int(m)) m. \(r.what).\(note)"; n.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: key, content: n, trigger: nil))
     }
 
@@ -291,10 +301,10 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate {
         guard let (c, m) = sorted.first, m < warnDistance else { alertMetres = nil; alertText = ""; return }
         alertMetres = m
         let k = Kind.of(c)
-        alertText = "\(k.label)\n\(c.name)"
+        alertText = "\(k.label)\n\(c.name)\(c.nowNote.isEmpty ? "" : "\n" + c.nowNote)"
         if let t = lastSaid[c.id], Date().timeIntervalSince(t) < 600 { return }
         lastSaid[c.id] = Date()
-        speak("\(k.label) camera ahead. \(c.name).")
+        speak("\(k.label) camera ahead. \(c.name). \(c.nowNote)")
         let n = UNMutableNotificationContent()
         n.title = "Camera ahead"; n.body = "\(k.label): \(c.name), \(Int(m)) m"; n.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: c.id, content: n, trigger: nil))
