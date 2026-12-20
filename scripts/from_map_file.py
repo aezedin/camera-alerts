@@ -8,7 +8,7 @@ SKIP = {"footway", "cycleway", "path", "steps", "bridleway", "track"}
 
 
 def norm(s):
-    s = s.lower().replace("’", "'").replace(".", "")
+    s = s.lower().replace("’", "").replace("'", "").replace(".", "")
     s = re.sub(r"^saint ", "st ", s)
     s = re.sub(r"\bsaint\b", "st", s)
     return re.sub(r"\s+", " ", s).strip()
