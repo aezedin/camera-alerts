@@ -43,15 +43,14 @@
 },
 {
 "council": "Your tickets",
-"a": "Ealing Town Hall",
-"b": "",
-"type": "Camera sign, watch turning right",
+"a": "New Broadway",
+"b": "Longfield Avenue",
+"type": "Banned right turn (your Ealing PCN, no right turn into Longfield Avenue)",
 "area": "London Borough of Ealing",
 "place": "Ealing",
-"lat": 51.513159,
-"lon": -0.3075859,
-"exact": false,
-"tried": false
+"lat": 51.51272,
+"lon": -0.30803,
+"exact": true
 },
 {
 "council": "Your tickets",
