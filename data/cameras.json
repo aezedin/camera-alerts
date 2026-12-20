@@ -15,14 +15,20 @@
 "a": "St John's Avenue",
 "b": "Ashdon Road",
 "type": "School street, no entry at school times",
-"area": "London Borough of Brent"
+"area": "London Borough of Brent",
+"lat": 51.54098,
+"lon": -0.24803,
+"exact": true
 },
 {
 "council": "Your tickets",
 "a": "St John's Avenue",
 "b": "Park Parade",
 "type": "School street, no entry at school times",
-"area": "London Borough of Brent"
+"area": "London Borough of Brent",
+"lat": 51.5372,
+"lon": -0.2466,
+"exact": false
 },
 {
 "council": "Your tickets",
@@ -67,7 +73,8 @@
 "area": "London Borough of Hammersmith and Fulham",
 "lat": 51.47536,
 "lon": -0.18758,
-"exact": true
+"exact": true,
+"tried": false
 },
 {
 "council": "Westminster",
@@ -2141,9 +2148,9 @@
 "type": "Failing to comply with a no entry restriction, At all times",
 "area": "London Borough of Barnet",
 "place": "St Georges Road",
-"lat": 51.5806293,
-"lon": -0.2007416,
-"exact": false,
+"lat": 51.58007,
+"lon": -0.1996,
+"exact": true,
 "tried": false
 },
 {
