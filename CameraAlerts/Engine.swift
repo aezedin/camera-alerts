@@ -135,6 +135,9 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
                 byKey[k] = local
             } else { byKey[k] = r }
         }
+        // Your-ticket spots renamed or removed on GitHub: drop the old copy unless you fixed it by hand
+        let remoteKeys = Set(remote.map(Engine.key))
+        byKey = byKey.filter { k, v in v.council != "Your tickets" || v.handFixed == true || remoteKeys.contains(k) }
         let order = cameras.map(Engine.key)
         cameras = order.compactMap { byKey.removeValue(forKey: $0) } + byKey.values.sorted { $0.council < $1.council }
         save(cameras, "cameras-placed.json")
