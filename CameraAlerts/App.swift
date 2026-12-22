@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 
 @main
 struct CameraAlertsApp: App {
@@ -75,6 +76,7 @@ struct ContentView: View {
                         Text("55 yards").tag(50.0); Text("110 yards").tag(100.0); Text("165 yards").tag(150.0); Text("275 yards").tag(250.0); Text("440 yards (¼ mile)").tag(400.0)
                     }
                     .onChange(of: e.warnDistance) { _ in e.saveSettings() }
+                    NavigationLink("Voice") { VoiceView() }
                     ForEach(councils, id: \.self) { c in
                         Toggle(c, isOn: Binding(
                             get: { !e.offCouncils.contains(c) },
@@ -112,5 +114,37 @@ struct ContentView: View {
             .navigationTitle("Camera alerts")
             .sheet(item: $e.pendingPin) { p in PinSheet(pin: p).environmentObject(e) }
         }
+    }
+}
+
+
+// Pick the voice; Premium and Enhanced ones sound the most human
+struct VoiceView: View {
+    @EnvironmentObject var e: Engine
+    func quality(_ v: AVSpeechSynthesisVoice) -> String {
+        switch v.quality { case .premium: "Premium"; case .enhanced: "Enhanced"; default: "Basic" }
+    }
+    var body: some View {
+        List {
+            Section {
+                Text("For the most natural voice, download a Premium one: Settings > Accessibility > Spoken Content > Voices > English, pick a UK voice marked Premium, download it, then come back here and choose it.")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
+            Section("Voices on this phone (tap to hear)") {
+                ForEach(e.voices, id: \.identifier) { v in
+                    Button { e.setVoice(v.identifier) } label: {
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(v.name).foregroundStyle(.primary)
+                                Text("\(quality(v)) · \(v.language)").font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            if e.chosenVoice?.identifier == v.identifier { Image(systemName: "checkmark").foregroundStyle(.green) }
+                        }
+                    }
+                }
+            }
+        }
+        .navigationTitle("Voice")
     }
 }

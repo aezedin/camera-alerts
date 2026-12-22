@@ -410,6 +410,26 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         buzz(n, id: c.id)
     }
 
+    // Most natural English voices on this phone, best first (Premium, then Enhanced, then basic)
+    var voices: [AVSpeechSynthesisVoice] {
+        AVSpeechSynthesisVoice.speechVoices()
+            .filter { $0.language.hasPrefix("en") && !$0.voiceTraits.contains(.isNoveltyVoice) }
+            .sorted { a, b in
+                if a.quality != b.quality { return a.quality.rawValue > b.quality.rawValue }
+                if (a.language == "en-GB") != (b.language == "en-GB") { return a.language == "en-GB" }
+                return a.name < b.name
+            }
+    }
+    @Published var voiceID: String = UserDefaults.standard.string(forKey: "voiceID") ?? ""
+    var chosenVoice: AVSpeechSynthesisVoice? {
+        AVSpeechSynthesisVoice(identifier: voiceID) ?? voices.first ?? AVSpeechSynthesisVoice(language: "en-GB")
+    }
+    func setVoice(_ id: String) {
+        voiceID = id
+        UserDefaults.standard.set(id, forKey: "voiceID")
+        speak("Yellow box junction camera in 110 yards. New Broadway.")
+    }
+
     // Distances in yards, like UK road signs; miles once it's half a mile or more
     static func yards(_ m: Double) -> Int { Int((m * 1.0936 / 5).rounded() * 5) }
     static func yardsText(_ m: Double) -> String {
@@ -436,7 +456,9 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
     func speak(_ s: String) {
         try? AVAudioSession.sharedInstance().setActive(true)
         let u = AVSpeechUtterance(string: s)
-        u.voice = AVSpeechSynthesisVoice(language: "en-GB")
+        u.voice = chosenVoice
+        u.rate = AVSpeechUtteranceDefaultSpeechRate * 1.02
+        u.prefersAssistiveTechnologySettings = false
         voice.speak(u)
     }
 }
