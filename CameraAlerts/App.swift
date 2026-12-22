@@ -77,6 +77,7 @@ struct ContentView: View {
                     }
                     .onChange(of: e.warnDistance) { _ in e.saveSettings() }
                     NavigationLink("Voice") { VoiceView() }
+                    NavigationLink("Back up pins to GitHub") { BackupView() }
                     ForEach(councils, id: \.self) { c in
                         Toggle(c, isOn: Binding(
                             get: { !e.offCouncils.contains(c) },

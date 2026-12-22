@@ -65,6 +65,10 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         pins = load("pins.json") ?? []
         for i in pins.indices where pins[i].uid == nil { pins[i].uid = UUID().uuidString }
         Task { await nameOldPins() }
+        Task {
+            await restorePins()
+            if UserDefaults.standard.bool(forKey: "backupPending") { await backupNow() }
+        }
         // Version 2 reads Barnet's list better: drop the old Barnet rows so they're downloaded again
         if (load("dataver.json") as Int?) ?? 1 < 2 {
             cameras.removeAll { $0.council == "Barnet" }
@@ -280,7 +284,7 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         p.uid = UUID().uuidString
         p.addedAt = Date().timeIntervalSince1970
         pins.insert(p, at: 0)
-        save(pins, "pins.json")
+        savePins()
         // Live straight away: shows in the nearest list now, and warns on your next pass
         lastSaid[p.id] = Date().addingTimeInterval(-570)
         check(h)
@@ -290,24 +294,50 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         if let street = try? await CLGeocoder().reverseGeocodeLocation(h).first?.thoroughfare,
            let i = pins.firstIndex(where: { $0.id == id }) {
             pins[i].a = street
-            save(pins, "pins.json")
+            savePins()
         }
+    }
+
+    // Save on the phone, then back up to GitHub a few seconds later (several changes go up together)
+    @Published var backupStatus = ""
+    private var backupTask: Task<Void, Never>?
+    func savePins() {
+        save(pins, "pins.json")
+        backupTask?.cancel()
+        backupTask = Task {
+            try? await Task.sleep(nanoseconds: 5_000_000_000)
+            if Task.isCancelled { return }
+            await backupNow()
+        }
+    }
+    func backupNow() async {
+        guard Backup.token != nil else { return }
+        backupStatus = "Backing up…"
+        backupStatus = await Backup.upload(pins)
+        UserDefaults.standard.set(backupStatus.hasPrefix("Backed up") ? false : true, forKey: "backupPending")
+    }
+    // New phone or reinstall with no pins: bring them back from GitHub
+    func restorePins() async {
+        guard pins.isEmpty, let saved = await Backup.download(), !saved.isEmpty else { return }
+        pins = saved
+        save(pins, "pins.json")
+        backupStatus = "Restored \(saved.count) pins from GitHub"
     }
 
     func setKind(_ p: Camera, _ k: SignKind) {
         guard let i = pins.firstIndex(where: { $0.id == p.id }) else { return }
         pins[i].type = k.typeText
-        save(pins, "pins.json")
+        savePins()
         if let h = here { check(h) }
         speak("Saved. \(k.title) camera.")
     }
 
-    func removePin(_ c: Camera) { pins.removeAll { $0.id == c.id }; save(pins, "pins.json") }
+    func removePin(_ c: Camera) { pins.removeAll { $0.id == c.id }; savePins() }
 
     // Put a camera exactly where it really is: from the map, or from where you're standing
     func move(_ c: Camera, lat: Double, lon: Double) {
         if c.pinned == true, let i = pins.firstIndex(where: { $0.id == c.id }) {
-            pins[i].lat = lat; pins[i].lon = lon; save(pins, "pins.json")
+            pins[i].lat = lat; pins[i].lon = lon; savePins()
         } else if let i = cameras.firstIndex(where: { $0.id == c.id }) {
             cameras[i].lat = lat; cameras[i].lon = lon; cameras[i].exact = true; cameras[i].handFixed = true
             save(cameras, "cameras-placed.json")
@@ -448,7 +478,7 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
                   let street = try? await CLGeocoder().reverseGeocodeLocation(l).first?.thoroughfare,
                   let i = pins.firstIndex(where: { $0.id == p.id }) else { continue }
             pins[i].a = street
-            save(pins, "pins.json")
+            savePins()
             try? await Task.sleep(nanoseconds: 1_200_000_000)
         }
     }
