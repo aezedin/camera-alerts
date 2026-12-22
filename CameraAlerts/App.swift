@@ -16,7 +16,7 @@ struct ContentView: View {
         return m < e.warnDistance / 2 ? .red : .orange
     }
 
-    func fmt(_ m: Double) -> String { m < 1000 ? "\(Int(m)) m" : String(format: "%.1f km", m / 1000) }
+    func fmt(_ m: Double) -> String { Engine.yardsText(m) }
 
     var body: some View {
         NavigationStack {
@@ -72,7 +72,7 @@ struct ContentView: View {
 
                 Section("Settings") {
                     Picker("Warn me at", selection: $e.warnDistance) {
-                        Text("50 m").tag(50.0); Text("100 m").tag(100.0); Text("150 m").tag(150.0); Text("250 m").tag(250.0); Text("400 m").tag(400.0)
+                        Text("55 yards").tag(50.0); Text("110 yards").tag(100.0); Text("165 yards").tag(150.0); Text("275 yards").tag(250.0); Text("440 yards (¼ mile)").tag(400.0)
                     }
                     .onChange(of: e.warnDistance) { _ in e.saveSettings() }
                     ForEach(councils, id: \.self) { c in

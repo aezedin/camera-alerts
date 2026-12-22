@@ -59,11 +59,12 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         lm.delegate = self
         lm.desiredAccuracy = kCLLocationAccuracyBestForNavigation
         lm.activityType = .automotiveNavigation
-        lm.distanceFilter = 15
+        lm.distanceFilter = 5
         lm.pausesLocationUpdatesAutomatically = false
         cameras = load("cameras-placed.json") ?? Bundle.main.url(forResource: "cameras", withExtension: "json").flatMap { try? JSONDecoder().decode([Camera].self, from: Data(contentsOf: $0)) } ?? []
         pins = load("pins.json") ?? []
         for i in pins.indices where pins[i].uid == nil { pins[i].uid = UUID().uuidString }
+        Task { await nameOldPins() }
         // Version 2 reads Barnet's list better: drop the old Barnet rows so they're downloaded again
         if (load("dataver.json") as Int?) ?? 1 < 2 {
             cameras.removeAll { $0.council == "Barnet" }
@@ -374,9 +375,9 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         let key = "rule\(r.id)"
         if let t = lastSaid[key], Date().timeIntervalSince(t) < 600 { return }
         lastSaid[key] = Date()
-        speak("Restricted road ahead. \(r.name). \(r.what).\(note.isEmpty ? " Don't turn in." : note)")
+        speak("\(r.what) in \(Engine.yardsSpoken(m)). \(r.name).\(note.isEmpty ? " Don't turn in." : note)")
         let n = UNMutableNotificationContent()
-        n.title = "Restricted road ahead"; n.body = "\(r.name), \(Int(m)) m. \(r.what).\(note)"; n.sound = .default
+        n.title = "Restricted road ahead"; n.body = "\(r.name), \(Engine.yardsText(m)). \(r.what).\(note)"; n.sound = .default
         buzz(n, id: key)
     }
 
@@ -390,12 +391,46 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         alertMetres = m
         let k = Kind.of(c)
         alertText = "\(k.label)\n\(c.name)\(c.nowNote.isEmpty ? "" : "\n" + c.nowNote)"
+        let what = k.label == "Camera, type unknown" ? "Camera" : "\(k.label) camera"
+        // Second call when you're right at it: about 10 yards
+        if m < 12 {
+            let nearKey = c.id + "-near"
+            if lastSaid[nearKey].map({ Date().timeIntervalSince($0) < 600 }) != true {
+                lastSaid[nearKey] = Date()
+                if lastSaid[c.id] == nil { lastSaid[c.id] = Date() }
+                speak("\(what), 10 yards.")
+            }
+            return
+        }
         if let t = lastSaid[c.id], Date().timeIntervalSince(t) < 600 { return }
         lastSaid[c.id] = Date()
-        speak("\(k.label) camera ahead. \(c.name). \(c.nowNote)")
+        speak("\(what) in \(Engine.yardsSpoken(m)). \(c.name). \(c.nowNote)")
         let n = UNMutableNotificationContent()
-        n.title = "Camera ahead"; n.body = "\(k.label): \(c.name), \(Int(m)) m"; n.sound = .default
+        n.title = "\(what) ahead"; n.body = "\(c.name), \(Engine.yardsText(m))"; n.sound = .default
         buzz(n, id: c.id)
+    }
+
+    // Distances in yards, like UK road signs; miles once it's half a mile or more
+    static func yards(_ m: Double) -> Int { Int((m * 1.0936 / 5).rounded() * 5) }
+    static func yardsText(_ m: Double) -> String {
+        let y = m * 1.0936
+        return y >= 880 ? String(format: "%.1f mi", y / 1760) : "\(yards(m)) yd"
+    }
+    static func yardsSpoken(_ m: Double) -> String {
+        let y = m * 1.0936
+        return y >= 880 ? String(format: "%.1f miles", y / 1760) : "\(yards(m)) yards"
+    }
+
+    // Old pins named "Pinned camera 1" etc.: look up their street once
+    func nameOldPins() async {
+        for p in pins where p.a.hasPrefix("Pinned camera") {
+            guard let l = p.location,
+                  let street = try? await CLGeocoder().reverseGeocodeLocation(l).first?.thoroughfare,
+                  let i = pins.firstIndex(where: { $0.id == p.id }) else { continue }
+            pins[i].a = street
+            save(pins, "pins.json")
+            try? await Task.sleep(nanoseconds: 1_200_000_000)
+        }
     }
 
     func speak(_ s: String) {
