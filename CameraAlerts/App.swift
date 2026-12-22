@@ -2,7 +2,7 @@ import SwiftUI
 
 @main
 struct CameraAlertsApp: App {
-    @StateObject private var engine = Engine()
+    @StateObject private var engine = Engine.shared
     var body: some Scene { WindowGroup { ContentView().environmentObject(engine) } }
 }
 
@@ -37,7 +37,7 @@ struct ContentView: View {
                     HStack {
                         Button(e.running ? "Stop" : "Start driving") { e.toggle() }
                             .buttonStyle(.borderedProminent).tint(e.running ? .gray : .green)
-                        Button("Camera here") { e.pinHere() }
+                        Button("Camera here") { Task { await e.pinHere() } }
                             .buttonStyle(.borderedProminent).tint(.red)
                     }
                     .controlSize(.large)
@@ -80,15 +80,28 @@ struct ContentView: View {
                             get: { !e.offCouncils.contains(c) },
                             set: { on in if on { e.offCouncils.remove(c) } else { e.offCouncils.insert(c) }; e.saveSettings() }))
                     }
-                    Text(e.progress).font(.caption).foregroundStyle(.secondary)
+                    Text(e.placing ? e.progress : "\(e.cameras.filter { $0.lat != nil }.count) cameras ready (\(e.cameras.filter { $0.exact == true }.count) exact), plus \(e.pins.count) of your pins")
+                        .font(.caption).foregroundStyle(.secondary)
                     Button("Re-find camera positions") { Task { await e.placeCameras(force: true) } }
                         .disabled(e.placing)
                 }
 
                 Section("Your pinned spots") {
                     if e.pins.isEmpty { Text("Tap \"Camera here\" when you pass one.").foregroundStyle(.secondary) }
-                    ForEach(e.pins) { p in Text(p.name) }
-                        .onDelete { idx in idx.map { e.pins[$0] }.forEach(e.removePin) }
+                    ForEach(e.pins) { p in
+                        NavigationLink { PinDetailView(pin: p) } label: {
+                            HStack(spacing: 12) {
+                                if let k = SignKind(typeText: p.type) { SignIcon(kind: k, size: 40) }
+                                else { Image(systemName: "camera.fill").frame(width: 40, height: 40) }
+                                VStack(alignment: .leading) {
+                                    Text(p.a)
+                                    Text(SignKind(typeText: p.type)?.title ?? "Camera, tap to pick the sign")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    }
+                    .onDelete { idx in idx.map { e.pins[$0] }.forEach(e.removePin) }
                 }
 
                 Section {
@@ -97,6 +110,7 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("Camera alerts")
+            .sheet(item: $e.pendingPin) { p in PinSheet(pin: p).environmentObject(e) }
         }
     }
 }

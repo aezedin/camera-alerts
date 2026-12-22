@@ -18,12 +18,14 @@ struct Camera: Codable, Identifiable, Hashable {
     var handFixed: Bool?
     var banned: String?    // times when no vehicles at all, not even loading
     var loading: String?   // times when only loading is allowed
+    var uid: String?       // stable id for your own pins
+    var addedAt: Double?   // when you pinned it
     var nowNote: String {
         if let b = banned, RoadRule.isActive(b, Date()) == true { return "No vehicles now, even loading." }
         if let l = loading, RoadRule.isActive(l, Date()) == true { return "Loading only now." }
         return ""
     }
-    var id: String { "\(council)|\(a)|\(b)|\(lat ?? 0)" }
+    var id: String { uid ?? "\(council)|\(a)|\(b)|\(lat ?? 0)" }
     var name: String { b.isEmpty ? a : "\(a) / \(b)" }
     var spokenType: String { type.replacingOccurrences(of: #"^[\d /]+"#, with: "", options: .regularExpression) }
     var location: CLLocation? { lat.flatMap { la in lon.map { CLLocation(latitude: la, longitude: $0) } } }
@@ -48,6 +50,10 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
 
     private var docs: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
 
+    static let shared = Engine()
+    @Published var pendingPin: Camera? = nil   // shows the sign picker
+    private var lastPinAt = Date.distantPast
+
     override init() {
         super.init()
         lm.delegate = self
@@ -57,6 +63,7 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         lm.pausesLocationUpdatesAutomatically = false
         cameras = load("cameras-placed.json") ?? Bundle.main.url(forResource: "cameras", withExtension: "json").flatMap { try? JSONDecoder().decode([Camera].self, from: Data(contentsOf: $0)) } ?? []
         pins = load("pins.json") ?? []
+        for i in pins.indices where pins[i].uid == nil { pins[i].uid = UUID().uuidString }
         // Version 2 reads Barnet's list better: drop the old Barnet rows so they're downloaded again
         if (load("dataver.json") as Int?) ?? 1 < 2 {
             cameras.removeAll { $0.council == "Barnet" }
@@ -241,11 +248,57 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         speak("Camera alerts on.")
     }
 
-    func pinHere() {
-        guard let h = here ?? lm.location else { speak("No GPS yet."); return }
-        pins.append(Camera(council: "Your pin", a: "Pinned camera \(pins.count + 1)", b: "", type: "Pinned by you", lat: h.coordinate.latitude, lon: h.coordinate.longitude, exact: true, pinned: true))
+    // A fresh GPS fix, even if "Start driving" isn't on
+    func currentLocation() async -> CLLocation? {
+        if let h = here, Date().timeIntervalSince(h.timestamp) < 20 { return h }
+        if let l = lm.location, Date().timeIntervalSince(l.timestamp) < 20 { return l }
+        lm.requestLocation()
+        for _ in 0..<16 {
+            try? await Task.sleep(nanoseconds: 500_000_000)
+            if let h = here, Date().timeIntervalSince(h.timestamp) < 20 { return h }
+        }
+        return lm.location
+    }
+
+    // "Camera here": save the spot at once, then ask for the sign (or use the one Siri was told)
+    func pinHere(kind: SignKind? = nil) async {
+        guard let h = await currentLocation() else { speak("No GPS yet. Try again in a moment."); return }
+        // Double tap, or a pin you already made here: use that one
+        if let p = pins.first(where: { $0.location.map { $0.distance(from: h) < 30 } ?? false }) {
+            if let k = kind { setKind(p, k) } else if Date().timeIntervalSince(lastPinAt) > 5 { pendingPin = p }
+            return
+        }
+        // A camera the app already knows about, right here
+        if kind == nil, let known = cameras.first(where: { $0.location.map { $0.distance(from: h) < 30 } ?? false }) {
+            speak("Already known. \(Kind.of(known).label). \(known.name).")
+            return
+        }
+        lastPinAt = Date()
+        var p = Camera(council: "Your pin", a: "Camera", b: "", type: kind?.typeText ?? "Camera",
+                       lat: h.coordinate.latitude, lon: h.coordinate.longitude, exact: true, pinned: true)
+        p.uid = UUID().uuidString
+        p.addedAt = Date().timeIntervalSince1970
+        pins.insert(p, at: 0)
         save(pins, "pins.json")
-        speak("Camera pinned.")
+        // Live straight away: shows in the nearest list now, and warns on your next pass
+        lastSaid[p.id] = Date().addingTimeInterval(-570)
+        check(h)
+        if let k = kind { speak("Saved. \(k.title) camera.") } else { speak("Pinned. Pick the sign."); pendingPin = p }
+        // Street name, for the list and the spoken warning
+        let id = p.id
+        if let street = try? await CLGeocoder().reverseGeocodeLocation(h).first?.thoroughfare,
+           let i = pins.firstIndex(where: { $0.id == id }) {
+            pins[i].a = street
+            save(pins, "pins.json")
+        }
+    }
+
+    func setKind(_ p: Camera, _ k: SignKind) {
+        guard let i = pins.firstIndex(where: { $0.id == p.id }) else { return }
+        pins[i].type = k.typeText
+        save(pins, "pins.json")
+        if let h = here { check(h) }
+        speak("Saved. \(k.title) camera.")
     }
 
     func removePin(_ c: Camera) { pins.removeAll { $0.id == c.id }; save(pins, "pins.json") }
@@ -297,6 +350,8 @@ final class Engine: NSObject, ObservableObject, CLLocationManagerDelegate, UNUse
         DispatchQueue.main.asyncAfter(deadline: .now() + 6) { self.buzz(n, id: "test") }
         speak("Test alert in 6 seconds. Lock your phone now.")
     }
+
+    nonisolated func locationManager(_ m: CLLocationManager, didFailWithError error: Error) {}
 
     nonisolated func locationManager(_ m: CLLocationManager, didUpdateLocations locs: [CLLocation]) {
         guard let l = locs.last, l.horizontalAccuracy < 80 else { return }

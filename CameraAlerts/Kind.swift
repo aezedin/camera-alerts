@@ -27,6 +27,12 @@ struct Kind {
             || t.hasPrefix("52") {
             return Kind(label: "No motor vehicles", icon: "car.side.fill", color: .purple)
         }
+        if has("left turn") {
+            return Kind(label: "No left turn", icon: "arrow.turn.up.left", color: .pink)
+        }
+        if has("right turn") {
+            return Kind(label: "No right turn", icon: "arrow.turn.up.right", color: .pink)
+        }
         if has("banned turn", "prohibited turn", "don't turn", "restricted turn", "turning", "50j", "32j", "u-turn")
             || t.hasPrefix("50") || t.hasPrefix("32") {
             return Kind(label: "Banned turn", icon: "arrow.turn.up.right", color: .pink)
