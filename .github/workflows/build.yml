@@ -8,11 +8,11 @@ on:
     inputs:
       runner:
         description: "Mac to build on (macos-13, macos-14, macos-15)"
-        default: "macos-13"
+        default: "macos-15"
 
 jobs:
   build:
-    runs-on: ${{ github.event.inputs.runner || 'macos-13' }}
+    runs-on: ${{ github.event.inputs.runner || 'macos-15' }}
     steps:
       - uses: actions/checkout@v4
       - name: Use the newest Xcode on this Mac
