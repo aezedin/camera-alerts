@@ -5,12 +5,18 @@ on:
     branches: [main]
     paths-ignore: ["data/**", "scripts/**", ".github/workflows/data.yml"]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "Mac to build on (macos-13, macos-14, macos-15)"
+        default: "macos-13"
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ${{ github.event.inputs.runner || 'macos-13' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Use the newest Xcode on this Mac
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_1[5-9]*.app | sort -V | tail -1)" && xcodebuild -version
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Make the Xcode project
